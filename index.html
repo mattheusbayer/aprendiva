@@ -99,7 +99,9 @@ input::placeholder,textarea::placeholder{color:#7E74B8}
 .capa{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;
   font-size:4.2rem;background:#8B5CFF}
 .capa img{width:100%;height:100%;object-fit:cover;display:block}
-.capa .selo{position:absolute;top:10px;left:10px}
+.capa .capa-img{position:absolute;inset:0;z-index:1}
+.capa .selo-preco{position:absolute;top:auto;left:auto;right:10px;bottom:10px;z-index:2;background:rgba(5,3,15,.88);color:var(--amarelo);font-size:.85rem;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.capa .selo:not(.selo-preco){position:static}
 .selo{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.72rem;letter-spacing:.08em;
   text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(5,3,15,.85);color:var(--ciano);
   border:1px solid var(--borda)}
@@ -239,6 +241,8 @@ nav.principal button[aria-current="page"]{background:var(--vidro),var(--painel);
 .card{background:var(--vidro),var(--painel);box-shadow:var(--sombra)}
 .card:hover{box-shadow:var(--brilho)}
 .capa{overflow:hidden}
+.item-capa .capa{border-radius:14px;margin-bottom:12px}
+.item-capa{overflow:hidden}
 .capa::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 22% 18%,rgba(255,255,255,.28),transparent 34%),linear-gradient(180deg,transparent 45%,rgba(5,3,15,.42));pointer-events:none}
 .capa .capa-icone{position:relative;z-index:1;width:92px;height:92px;border-radius:28px;display:flex;align-items:center;justify-content:center;background:rgba(5,3,15,.42);border:1px solid rgba(255,255,255,.32);color:#fff;backdrop-filter:blur(4px)}
 .capa .capa-icone .icone{width:50px;height:50px}
@@ -506,7 +510,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ciano);box-shadow:0 0
             </div>
             <div class="campo"><label for="f-capa-url">URL da imagem de capa (opcional, https)</label>
               <input type="url" id="f-capa-url" maxlength="500" placeholder="https://…/capa.jpg">
-              <p class="ajuda">Se preencher, a imagem substitui o gradiente + ícone. Só links https.</p>
+              <p class="ajuda">Opcional: cole o link https da sua capa. Sem link, a plataforma usa automaticamente uma capa temática da categoria do curso — o cadastro não trava por isso.</p>
               <p class="erro" data-erro="f-capa-url"></p></div>
             <div class="campo"><label for="f-link">Seu link de pagamento (https)</label>
               <input type="url" id="f-link" maxlength="500" placeholder="https://… (Mercado Pago, seu checkout)">
@@ -899,42 +903,42 @@ const GRADIENTES = {
 const CURSOS_VITRINE = [
   {id:"vitrine-robotica", titulo:"10 Projetos de Robótica para Começar",
    descricao:"Planilha + tutoriais passo a passo com código para montar 10 projetos de robótica com Arduino, do zero, com guia de fundamentos e suporte no WhatsApp. Sem videoaulas e sem kit físico: material escrito para você reproduzir.",
-   preco:47, categoria:"Robótica", capa_cor:"#8B5CFF", capa_emoji:"🤖", capa_url:null,
+   preco:47, categoria:"Robótica", capa_cor:"#8B5CFF", capa_emoji:"🤖", capa_url:"img/curso-robotica.webp", capa_alt:"Robô simpático ao lado de placa Arduino, protoboard, sensores e engrenagens neon",
    link_pagamento:"https://matheusbayer04.hotmart.host/10-projetos-de-robotica-para-comecar-planilha-tutoriais-348c1162-79b1-48d7-af3a-e1753e8a08d5",
    contato_whatsapp:WHATS_SUPORTE, vendedor_nome:"Matheus Bayer", vendedor_email:"", status:"aprovado", do_dono:true},
   {id:"vitrine-ia-sala", titulo:"IA na Sala de Aula sem Bagunça",
    descricao:"Material do Prof. Matheus Bayer sobre usar inteligência artificial no ensino de tecnologia com organização: o que usar, como orientar os alunos e como não perder o controle da aula. Detalhes de formato e entrega combinados direto com ele no WhatsApp.",
-   preco:24.90, categoria:"IA", capa_cor:"#FF2E88", capa_emoji:"🧠", capa_url:null,
+   preco:24.90, categoria:"IA", capa_cor:"#FF2E88", capa_emoji:"🧠", capa_url:"img/curso-ia.webp", capa_alt:"Professora e alunos em sala com cérebro holográfico de inteligência artificial",
    link_pagamento:"https://go.hotmart.com/K109214032O", contato_whatsapp:WHATS_SUPORTE,
    vendedor_nome:"Matheus Bayer", vendedor_email:"", status:"aprovado", do_dono:true},
   {id:"vitrine-criptografia", titulo:"Missão Criptografia",
    descricao:"Criptografia em Python na prática, no estilo das aulas do Prof. Matheus para o Ensino Médio: cifra de César e desafios passo a passo para entender como mensagens secretas funcionam programando. Detalhes e entrega pelo WhatsApp.",
-   preco:24.90, categoria:"Programação", capa_cor:"#00F6FF", capa_emoji:"🔐", capa_url:null,
+   preco:24.90, categoria:"Programação", capa_cor:"#00F6FF", capa_emoji:"🔐", capa_url:"img/curso-criptografia.webp", capa_alt:"Cadeado neon, código em Python e porta de escape room com chave dourada",
    link_pagamento:"https://go.hotmart.com/N109214215E", contato_whatsapp:WHATS_SUPORTE,
    vendedor_nome:"Matheus Bayer", vendedor_email:"", status:"aprovado", do_dono:true},
   {id:"vitrine-livro-magia", titulo:"Livro de Colorir: Escola de Magia",
    descricao:"30 desenhos detalhados em PDF A4 para imprimir em casa e colorir. Tema original de escola de magia, sem marca de terceiros. Garantia de 7 dias pela página de compra.",
-   preco:19.90, categoria:"Criatividade", capa_cor:"#8B5CFF", capa_emoji:"🪄", capa_url:null,
+   preco:19.90, categoria:"Criatividade", capa_cor:"#8B5CFF", capa_emoji:"🪄", capa_url:"img/curso-magia.webp", capa_alt:"Capa do livro de colorir Escola de Magia, com castelo e título da obra",
    link_pagamento:"https://go.hotmart.com/T109068837N", contato_whatsapp:WHATS_SUPORTE,
    vendedor_nome:"Matheus Bayer", vendedor_email:"", status:"aprovado", do_dono:true},
   {id:"vitrine-livro-robos", titulo:"Livro de Colorir: Robôs Fofos",
    descricao:"30 desenhos detalhados em PDF A4 para imprimir em casa e colorir, com robôs fofos em tema original. Garantia de 7 dias pela página de compra.",
-   preco:19.90, categoria:"Criatividade", capa_cor:"#00F6FF", capa_emoji:"🤖", capa_url:null,
+   preco:19.90, categoria:"Criatividade", capa_cor:"#00F6FF", capa_emoji:"🤖", capa_url:"img/curso-robos.webp", capa_alt:"Capa do livro de colorir Robôs Fofos, com título e engrenagens",
    link_pagamento:"https://go.hotmart.com/F109068895Q", contato_whatsapp:WHATS_SUPORTE,
    vendedor_nome:"Matheus Bayer", vendedor_email:"", status:"aprovado", do_dono:true},
   {id:"vitrine-livro-animais", titulo:"Livro de Colorir: Animais Fofos",
    descricao:"30 desenhos detalhados em PDF A4 para imprimir em casa e colorir, com animais fofos em tema original. Garantia de 7 dias pela página de compra.",
-   preco:19.90, categoria:"Criatividade", capa_cor:"#FF8A00", capa_emoji:"🐻", capa_url:null,
+   preco:19.90, categoria:"Criatividade", capa_cor:"#FF8A00", capa_emoji:"🐻", capa_url:"img/curso-animais.webp", capa_alt:"Capa do livro de colorir Animais Fofos, com corujas e título da obra",
    link_pagamento:"https://go.hotmart.com/L109068947Q", contato_whatsapp:WHATS_SUPORTE,
    vendedor_nome:"Matheus Bayer", vendedor_email:"", status:"aprovado", do_dono:true},
   {id:"vitrine-planilha", titulo:"Planilha Financeira do Autônomo",
    descricao:"Planilha para o autônomo organizar entradas, saídas e enxergar para onde o dinheiro está indo, sem complicação. Detalhes e entrega combinados direto com o Matheus no WhatsApp.",
-   preco:19.90, categoria:"Negócios", capa_cor:"#39FF6A", capa_emoji:"📈", capa_url:null,
+   preco:19.90, categoria:"Negócios", capa_cor:"#39FF6A", capa_emoji:"📈", capa_url:"img/curso-financas.webp", capa_alt:"Notebook com planilha financeira, gráficos de crescimento, calculadora e moedas",
    link_pagamento:null, contato_whatsapp:WHATS_SUPORTE,
    vendedor_nome:"Matheus Bayer", vendedor_email:"", status:"aprovado", do_dono:true},
   {id:"vitrine-preco-certo", titulo:"Preço Certo do Freelancer",
    descricao:"Material para freelancer calcular o preço do serviço sem chutar: custos, tempo e margem na conta, para parar de cobrar barato demais. Detalhes e entrega combinados direto com o Matheus no WhatsApp.",
-   preco:19.90, categoria:"Negócios", capa_cor:"#FFE600", capa_emoji:"💰", capa_url:null,
+   preco:19.90, categoria:"Negócios", capa_cor:"#FFE600", capa_emoji:"💰", capa_url:"img/curso-preco-certo.webp", capa_alt:"Painéis de precificação com gráficos e checklist em destaque",
    link_pagamento:"https://go.hotmart.com/O109214361X", contato_whatsapp:WHATS_SUPORTE,
    vendedor_nome:"Matheus Bayer", vendedor_email:"", status:"aprovado", do_dono:true}
 ];
@@ -971,6 +975,7 @@ function urlHttpsValida(v){
   try{ const u = new URL(String(v).trim()); return u.protocol === "https:" && !!u.hostname; }
   catch(e){ return false; }
 }
+function capaValida(v){ return urlHttpsValida(v) || /^img\/[a-z0-9-]+\.(webp|jpg|png)$/.test(v||""); }
 function normalizarWhats(v){
   let d = String(v||"").replace(/\D/g,"");
   if(d.length === 10 || d.length === 11) d = "55" + d;
@@ -1241,9 +1246,20 @@ function capaHTML(curso, grande){
   if(Number(curso.preco) === 0) selos.push('<span class="selo verde">Grátis</span>');
   if(curso.do_dono) selos.push('<span class="selo rosa">'+icone("check",14)+' Do Matheus</span>');
   if(curso.status === "pendente") selos.push('<span class="selo amarelo">'+icone("relogio",14)+' Pendente de aprovação</span>');
-  const selo = selos.length ? '<span style="position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap">'+selos.join("")+"</span>" : "";
-  if(curso.capa_url && urlHttpsValida(curso.capa_url)){
-    return '<div class="capa">'+selo+'<img src="'+esc(curso.capa_url)+'" alt="Capa do curso '+esc(curso.titulo)+'" loading="lazy" referrerpolicy="no-referrer"></div>';
+  const selo = selos.length ? '<span style="position:absolute;top:10px;left:10px;z-index:2;display:flex;gap:6px;flex-wrap:wrap">'+selos.join("")+"</span>" : "";
+  const seloPreco = '<span class="selo selo-preco">'+(Number(curso.preco)===0?"Grátis":moeda(curso.preco))+"</span>";
+  const CAPAS_CATEGORIA = {"Robótica":"img/curso-robotica.webp","IA":"img/curso-ia.webp",
+    "Programação":"img/curso-criptografia.webp","Criatividade":"img/curso-magia.webp",
+    "Negócios":"img/curso-financas.webp","Para professores":"img/aprender-700.webp",
+    "Outros":"img/fundo-900.webp"};
+  const capaPadrao = CAPAS_CATEGORIA[curso.categoria] || CAPAS_CATEGORIA["Outros"];
+  const capaSrc = (curso.capa_url && capaValida(curso.capa_url)) ? curso.capa_url : capaPadrao;
+  {
+    const corFb = /^#[0-9A-Fa-f]{6}$/.test(curso.capa_cor||"") ? curso.capa_cor : "#8B5CFF";
+    return '<div class="capa'+(grande?" capa-grande":"")+'" style="background:linear-gradient(135deg,'+corFb+',#160A3D)">'+
+      '<span class="capa-icone" aria-hidden="true">'+icone(ICONES_CATEGORIA[curso.categoria]||"catalogo",50)+"</span>"+
+      '<img class="capa-img" src="'+esc(capaSrc)+'" alt="'+esc(curso.capa_alt||("Capa do curso "+curso.titulo))+'" width="800" height="450" loading="'+(grande?"eager":"lazy")+'" decoding="async" referrerpolicy="no-referrer" onerror="if(this.dataset.fb){this.remove()}else{this.dataset.fb=1;this.src=\''+capaPadrao+'\'}">'+
+      selo+seloPreco+"</div>";
   }
   /* capa_cor so entra no CSS se for hex valido (#RRGGBB): qualquer outra
      coisa (ex.: dado adulterado no localStorage) cai no gradiente padrao,
@@ -1253,7 +1269,7 @@ function capaHTML(curso, grande){
     ? "linear-gradient(135deg,"+curso.capa_cor+",#160A3D)"
     : (GRADIENTES[curso.categoria] || "linear-gradient(135deg,#8B5CFF,#160A3D)");
   const estilo = "background:"+fundo;
-  return '<div class="capa" style="'+estilo+'" aria-hidden="true">'+selo+
+  return '<div class="capa" style="'+estilo+'">'+selo+seloPreco+
     '<span class="capa-icone">'+icone(ICONES_CATEGORIA[curso.categoria]||"catalogo",50)+'</span>'+
     "</div>";
 }
@@ -1787,7 +1803,7 @@ function renderPainel(){
     const rotulo = c.status === "aprovado" ? "No ar no catálogo"
       : c.status === "oculto" ? "Oculto — fora do catálogo"
       : "Pendente de aprovação — fora do catálogo";
-    return '<div class="item"><h4>'+icone(ICONES_CATEGORIA[c.categoria]||"catalogo",20)+" "+esc(c.titulo)+
+    return '<div class="item item-capa">'+capaHTML(c,true)+'<h4>'+icone(ICONES_CATEGORIA[c.categoria]||"catalogo",20)+" "+esc(c.titulo)+
       ' <span class="selo '+(c.status==="aprovado"?"verde":"amarelo")+'">'+esc(rotulo)+"</span>"+
       (c.remoto ? ' <span class="selo">Supabase</span>' : ' <span class="selo amarelo">demo local</span>')+"</h4>"+
       "<p>"+esc(c.categoria)+" · "+moeda(c.preco)+" · por "+esc(c.vendedor_nome)+"</p>"+
@@ -2007,7 +2023,7 @@ function renderDono(){
   ]);
   $("dono-pendentes").innerHTML =
     (pendentesRemotos.map(function(c){
-      return '<div class="item"><h4>'+icone(ICONES_CATEGORIA[c.categoria]||"catalogo",20)+" "+esc(c.titulo)+
+      return '<div class="item item-capa">'+capaHTML(c,true)+'<h4>'+icone(ICONES_CATEGORIA[c.categoria]||"catalogo",20)+" "+esc(c.titulo)+
         ' <span class="selo">Supabase</span></h4>'+
         "<p>"+esc(c.categoria)+" · "+moeda(c.preco)+" · vendedor: "+
           esc(estado.perfisRemotos[c.vendedor_id] || c.vendedor_id)+"</p><p>"+esc(c.descricao)+"</p>"+
@@ -2018,7 +2034,7 @@ function renderDono(){
           '<button class="btn btn-pequeno btn-perigo" type="button" data-ocultar-remoto="'+esc(c.id)+'">Ocultar no Supabase</button>'+
         "</div></div>";
     }).concat(pendentesLocais.map(function(c){
-      return '<div class="item"><h4>'+icone(ICONES_CATEGORIA[c.categoria]||"catalogo",20)+" "+esc(c.titulo)+
+      return '<div class="item item-capa">'+capaHTML(c,true)+'<h4>'+icone(ICONES_CATEGORIA[c.categoria]||"catalogo",20)+" "+esc(c.titulo)+
         ' <span class="selo amarelo">demo local</span></h4>'+
         "<p>"+esc(c.categoria)+" · "+moeda(c.preco)+" · vendedor: "+esc(c.vendedor_nome)+
         " ("+esc(c.vendedor_email)+")</p><p>"+esc(c.descricao)+"</p>"+
