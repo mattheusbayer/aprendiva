@@ -147,7 +147,7 @@ form .erro{color:#FF9CC4;font-weight:600;font-size:.94rem;margin-top:4px;min-hei
 @media(min-width:700px){.dupla{grid-template-columns:1fr 1fr}}
 .aceite{display:flex;gap:12px;align-items:flex-start;background:rgba(10,5,36,.8);
   border:1px solid var(--borda);border-radius:12px;padding:16px;margin:18px 0}
-.aceite input{width:26px;height:26px;flex:0 0 auto;margin-top:2px;accent-color:var(--ciano)}
+.aceite input{width:32px;height:32px;min-width:32px;flex:0 0 auto;margin-top:2px;accent-color:var(--ciano)}
 .aceite label{font-weight:500;margin:0}
 input[type="color"]{width:100%;height:48px;padding:4px;border-radius:12px;border:1px solid var(--borda);background:rgba(10,5,36,.85)}
 fieldset{border:1px solid var(--borda);border-radius:var(--raio);padding:18px;margin:0 0 20px}
@@ -182,30 +182,136 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
 /* QA supervisor: no celular o menu tem 7 botoes; fixo no topo comeria a tela */
 @media(max-width:639px){header.topo{position:static}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+
+/* ===== melhoria visual/UX 27-12-2026: ícones profissionais + intuitivo ===== */
+:root{--painel-solido:#170B42;--campo:rgba(8,4,30,.82);--borda-forte:rgba(0,246,255,.55);
+ --grad:linear-gradient(92deg,var(--verde),var(--ciano) 48%,var(--rosa));
+ --vidro:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025) 45%,rgba(139,92,255,.08));
+ --sombra:0 18px 45px rgba(0,0,0,.42);--brilho:0 0 0 1px rgba(0,246,255,.12),0 12px 36px rgba(0,246,255,.15)}
+.icone{flex:0 0 auto;display:inline-block;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+body{background:radial-gradient(760px 460px at 12% -6%,rgba(139,92,255,.38),transparent 62%),radial-gradient(640px 420px at 102% 8%,rgba(0,246,255,.17),transparent 60%),radial-gradient(620px 520px at -4% 58%,rgba(255,46,136,.13),transparent 62%),linear-gradient(180deg,var(--fundo2),#0A0524 440px,var(--fundo) 940px)}
+header.topo{background:rgba(5,3,15,.82);backdrop-filter:blur(14px)}
+.logo{gap:10px}.logo-simbolo{width:42px;height:42px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;background:var(--grad);color:var(--escuro);box-shadow:var(--brilho)}
+.logo-simbolo .icone{width:24px;height:24px}
+nav.principal button{display:inline-flex;align-items:center;gap:8px;border-radius:999px}
+nav.principal button[aria-current="page"]{background:var(--vidro),var(--painel);color:var(--ciano);box-shadow:inset 0 -2px 0 var(--ciano)}
+.menu-mais{position:relative}.menu-mais>summary{min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid transparent;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:8px;list-style:none}
+.menu-mais>summary::-webkit-details-marker{display:none}
+.menu-mais>summary:hover{border-color:var(--ciano)}
+.menu-mais .menu-caixa{position:absolute;right:0;top:calc(100% + 8px);z-index:50;min-width:250px;padding:10px;border-radius:16px;border:1px solid var(--borda);background:rgba(18,8,52,.97);box-shadow:var(--sombra);display:flex;flex-direction:column;gap:4px}
+.menu-mais .menu-caixa button{justify-content:flex-start;width:100%}
+.btn{border-radius:14px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.btn:active{transform:scale(.98)}
+.btn-primario{box-shadow:0 10px 28px rgba(0,246,255,.22)}
+.hero{padding:54px 0 34px;text-align:left;display:grid;gap:30px;align-items:center}
+@media(min-width:960px){.hero{grid-template-columns:1.15fr .85fr}}
+.hero-etiqueta{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--borda);background:rgba(26,13,66,.6);border-radius:999px;padding:8px 14px;color:var(--ciano);font-weight:700;font-size:.92rem}
+.hero h1{margin-top:16px;letter-spacing:-.02em}
+.hero p.slogan,.hero p.sub{margin-left:0}
+.hero-acoes{justify-content:flex-start}
+.hero-micro{color:var(--suave);margin-top:14px;font-size:.98rem}
+.selos-hero{justify-content:flex-start}
+.selos-hero span{display:inline-flex;align-items:center;gap:8px}
+.hero-vitrine{position:relative;min-height:360px}
+.mini-card{position:absolute;width:min(82%,330px);border:1px solid var(--borda);border-radius:20px;padding:18px;background:var(--vidro),rgba(23,11,66,.94);box-shadow:var(--sombra)}
+.mini-card h3{margin:8px 0 4px;font-size:1.05rem}.mini-card p{margin:0;color:var(--suave);font-size:.94rem}
+.mini-card .preco{font-size:1.15rem}
+.mini-1{top:0;left:0;transform:rotate(-2deg)}
+.mini-2{top:104px;right:0;transform:rotate(1.6deg)}
+.mini-3{top:208px;left:8%;transform:rotate(-1deg)}
+.mini-icone{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;background:rgba(0,246,255,.14);color:var(--ciano)}
+.portas{display:grid;gap:18px;margin-top:34px}
+@media(min-width:820px){.portas{grid-template-columns:1fr 1fr}}
+.porta{border:1px solid var(--borda);border-radius:22px;padding:24px;background:var(--vidro),rgba(26,13,66,.66);box-shadow:var(--sombra)}
+.porta h3{margin:12px 0 10px;font-family:var(--display);font-size:1.35rem}
+.porta ol{margin:0 0 18px;padding-left:22px;color:var(--suave)}.porta li{margin:7px 0}
+.porta .mini-icone{width:52px;height:52px}.porta .mini-icone .icone{width:27px;height:27px}
+.voltar{margin:22px 0 4px}
+.busca-wrap{position:relative;flex:1 1 280px}
+.busca-wrap .icone{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--ciano);pointer-events:none}
+.busca-wrap input{padding-left:48px;min-height:56px;border-radius:16px;font-size:1.05rem}
+.tente{color:var(--suave);margin:8px 0 0}.tente button{background:none;border:0;color:var(--ciano);font:inherit;font-weight:700;cursor:pointer;min-height:48px;padding:8px 6px;text-decoration:underline}
+.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.chip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.card{background:var(--vidro),var(--painel);box-shadow:var(--sombra)}
+.card:hover{box-shadow:var(--brilho)}
+.capa{overflow:hidden}
+.capa::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 22% 18%,rgba(255,255,255,.28),transparent 34%),linear-gradient(180deg,transparent 45%,rgba(5,3,15,.42));pointer-events:none}
+.capa .capa-icone{position:relative;z-index:1;width:92px;height:92px;border-radius:28px;display:flex;align-items:center;justify-content:center;background:rgba(5,3,15,.42);border:1px solid rgba(255,255,255,.32);color:#fff;backdrop-filter:blur(4px)}
+.capa .capa-icone .icone{width:50px;height:50px}
+.card-cat{display:inline-flex;align-items:center;gap:7px}
+.paga-direto{color:var(--suave);font-size:.88rem;display:flex;align-items:center;gap:7px}
+.vazio .mini-icone{width:58px;height:58px;margin-bottom:10px}.vazio .mini-icone .icone{width:30px;height:30px}
+.passo .mini-icone{margin-bottom:8px}
+.painel,.passo{background:var(--vidro),rgba(26,13,66,.66);box-shadow:var(--sombra)}
+fieldset{background:rgba(10,5,36,.42)}
+legend{display:inline-flex;align-items:center;gap:9px}
+.wizard{grid-column:1/-1;border:1px solid var(--borda);border-radius:20px;padding:18px;background:var(--vidro),rgba(26,13,66,.66);margin-bottom:20px}
+.wizard-topo{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:800}
+.barra-progresso{height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:14px 0}
+.barra-progresso span{display:block;height:100%;width:25%;background:var(--grad);border-radius:999px;transition:width .25s ease}
+.passos-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.passos-nav button{min-height:52px;border-radius:13px;border:1px solid var(--borda);background:rgba(10,5,36,.7);color:var(--suave);font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px}
+.passos-nav button[aria-current="step"]{color:var(--escuro);background:var(--ciano);border-color:var(--ciano)}
+.passos-nav button.feito{color:var(--verde);border-color:rgba(57,255,106,.55)}
+.wizard-acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.wizard-acoes .btn{flex:1 1 180px}
+.previa-fixa{position:sticky;top:92px}
+@media(max-width:899px){.previa-fixa{position:static}}
+details.ajuda-caixa{border:1px solid var(--borda);border-radius:14px;padding:14px 16px;background:rgba(10,5,36,.55);margin:14px 0;color:var(--suave)}
+details.ajuda-caixa summary{cursor:pointer;font-weight:800;color:var(--texto);min-height:48px;display:flex;align-items:center;gap:9px}
+input,select,textarea{border-radius:14px}
+input:focus,select:focus,textarea:focus{border-color:var(--ciano);box-shadow:0 0 0 3px rgba(0,246,255,.18);outline:none}
+.campo-invalido input,.campo-invalido textarea,.campo-invalido select{border-color:#FF5C6C}
+.total{display:flex;gap:13px;align-items:flex-start}
+.total .mini-icone{width:44px;height:44px}
+.item{border-radius:16px}
+.modal{border-radius:24px;box-shadow:var(--sombra)}
+.fechar{display:inline-flex;align-items:center;justify-content:center}
+.barra-inferior{display:none}
+@media(max-width:899px){
+ body{padding-bottom:82px}
+ .barra-inferior{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:70;border:1px solid var(--borda);border-radius:20px;background:rgba(10,5,36,.94);backdrop-filter:blur(14px);box-shadow:var(--sombra);padding:6px}
+ .barra-inferior button{min-height:58px;border:0;border-radius:15px;background:transparent;color:var(--suave);font-weight:800;font-size:.86rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+ .barra-inferior button[aria-current="page"]{background:rgba(0,246,255,.15);color:var(--ciano)}
+ .toast{bottom:104px}
+ .hero{padding-top:34px;text-align:left}.hero-vitrine{min-height:380px}
+ .passos-nav{grid-template-columns:repeat(2,1fr)}
+ nav.principal{width:100%}nav.principal button,.menu-mais>summary{flex:1;justify-content:center}
+ .menu-mais{flex:1}.menu-mais>summary{width:100%}
+}
+.revelar{animation:surgir .45s ease both}
+@keyframes surgir{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.revelar{animation:none}.barra-progresso span{transition:none}}
+
 </style>
 </head>
 <body>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs><symbol id="i-catalogo" viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8.4 4.3 5.5 4.3c-.6 0-1.1.1-1.5.2v14c.4-.1.9-.2 1.5-.2 2.9 0 5 .7 6.5 2.2 1.5-1.5 3.6-2.2 6.5-2.2.6 0 1.1.1 1.5.2v-14c-.4-.1-.9-.2-1.5-.2-2.9 0-5 .7-6.5 2.2Z"/><path d="M12 6.5v13.7"/></symbol><symbol id="i-vender" viewBox="0 0 24 24"><path d="M4 10.5 5.6 4h12.8L20 10.5"/><path d="M4 10.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 13.2V20h13v-6.8"/><path d="M9.5 20v-4.5h5V20"/></symbol><symbol id="i-painel" viewBox="0 0 24 24"><path d="M4 4v15.5h16.5"/><path d="M8 16.5v-5M12.5 16.5V8M17 16.5v-7.5"/></symbol><symbol id="i-aluno" viewBox="0 0 24 24"><path d="m2.8 9.2 9.2-4 9.2 4-9.2 4-9.2-4Z"/><path d="M6.5 11.4v4.4c0 1.6 2.5 2.9 5.5 2.9s5.5-1.3 5.5-2.9v-4.4"/><path d="M21.2 9.2v5.3"/></symbol><symbol id="i-dono" viewBox="0 0 24 24"><path d="M12 3.2 5 5.8v5.4c0 4.5 2.9 7.8 7 9.6 4.1-1.8 7-5.1 7-9.6V5.8L12 3.2Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></symbol><symbol id="i-termos" viewBox="0 0 24 24"><path d="M6.5 3.5h7L18 8v12.5H6.5v-17Z"/><path d="M13.5 3.5V8H18"/><path d="M9.2 12.5h5.6M9.2 16h5.6"/></symbol><symbol id="i-entrar" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.8 20.2c1.3-3.4 3.9-5 7.2-5s5.9 1.6 7.2 5"/></symbol><symbol id="i-busca" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 5 5"/></symbol><symbol id="i-categoria" viewBox="0 0 24 24"><path d="M4 4h7.2L20 12.8a2 2 0 0 1 0 2.8l-4.4 4.4a2 2 0 0 1-2.8 0L4 11.2V4Z"/><circle cx="8" cy="8" r="1.4"/></symbol><symbol id="i-preco" viewBox="0 0 24 24"><path d="M3.8 12.2 12.2 3.8H20v7.8l-8.4 8.4a2 2 0 0 1-2.8 0l-5-5a2 2 0 0 1 0-2.8Z"/><circle cx="15.8" cy="8.2" r="1"/></symbol><symbol id="i-comissao" viewBox="0 0 24 24"><path d="M18.5 5.5 5.5 18.5"/><circle cx="7.5" cy="7.5" r="2.7"/><circle cx="16.5" cy="16.5" r="2.7"/></symbol><symbol id="i-seguranca" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/><path d="M12 14.6v2"/></symbol><symbol id="i-suporte" viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-8.8L6 19.5v-4H4.5v-10Z"/><path d="M8 9.3h8M8 12.3h5"/></symbol><symbol id="i-voltar" viewBox="0 0 24 24"><path d="M20 12H5"/><path d="m10.5 6.5-5.5 5.5 5.5 5.5"/></symbol><symbol id="i-compartilhar" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol><symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="m10 8.8 5.2 3.2L10 15.2V8.8Z"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10.5"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></symbol><symbol id="i-filtro" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol><symbol id="i-fechar" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></symbol><symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.4h.01"/></symbol><symbol id="i-olho" viewBox="0 0 24 24"><path d="M2.8 12S6 5.8 12 5.8 21.2 12 21.2 12 18 18.2 12 18.2 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-seta" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13.5 6.5 5.5 5.5-5.5 5.5"/></symbol><symbol id="i-robo" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4.5M8.5 4.5h7"/><circle cx="9.3" cy="13" r="1"/><circle cx="14.7" cy="13" r="1"/><path d="M9.5 16.5h5"/></symbol><symbol id="i-codigo" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol><symbol id="i-cerebro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m6.7 7.2 3 3M17.3 7.2l-3 3M6.7 16.8l3-3M17.3 16.8l-3-3"/></symbol><symbol id="i-arte" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/><path d="M12 20.5c-1.8-2 .8-3.4 2.6-3.1 1.8.3 2.8-1 2.8-2.4"/></symbol><symbol id="i-negocios" viewBox="0 0 24 24"><path d="M4 19.5h16.5"/><path d="m5 15 4.5-4.5 3.5 3L18.5 8"/><path d="M14 8h4.5v4.5"/></symbol><symbol id="i-inicio" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></symbol></defs></svg>
 <a class="pular" href="#catalogo-titulo">Pular para o catálogo</a>
 
 <header class="topo">
   <div class="topo-in">
-    <a class="logo" href="#" id="logo-home" aria-label="Aprendiva — início">▶ Aprendi<span class="viva">viva</span>
-      <small>por Matheus Bayer</small></a>
+    <a class="logo" href="#" id="logo-home" aria-label="Aprendiva — início"><span class="logo-simbolo"><svg class="icone" width="24" height="24" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg></span><span>Aprendi<span class="viva">va</span><small>por Matheus Bayer</small></span></a>
     <nav class="principal" aria-label="Navegação principal">
-      <button type="button" data-view="home" aria-current="page">Catálogo</button>
-      <button type="button" data-view="vender">Quero vender</button>
-      <button type="button" data-view="painel">Painel do vendedor</button>
-      <button type="button" data-view="aluno">Área do aluno</button>
-      <button type="button" data-view="dono">Painel do dono</button>
-      <button type="button" data-view="termos">Termos e privacidade</button>
-      <button type="button" data-view="login" id="nav-login">Entrar</button>
+      <button type="button" data-view="home" aria-current="page"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-catalogo"></use></svg>Catálogo</button>
+      <button type="button" data-view="vender"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-vender"></use></svg>Quero vender</button>
+      <details class="menu-mais"><summary><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>Mais</summary><div class="menu-caixa">
+        <button type="button" data-view="painel"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-painel"></use></svg>Painel do vendedor</button>
+        <button type="button" data-view="aluno"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-aluno"></use></svg>Área do aluno</button>
+        <button type="button" data-view="dono"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-dono"></use></svg>Painel do dono</button>
+        <button type="button" data-view="termos"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-termos"></use></svg>Termos e privacidade</button>
+      </div></details>
+      <button type="button" data-view="login" id="nav-login"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-entrar"></use></svg><span>Entrar</span></button>
     </nav>
     <span class="usuario-chip" id="usuario-chip" aria-live="polite"></span>
   </div>
 </header>
 
 <div class="banner" id="banner-demo" role="status" hidden>
-  ⚠️ Modo demonstração local — tabelas ainda não ativadas no Supabase. Os cursos de exemplo e tudo o que você
+  <svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-alerta"></use></svg> Modo demonstração local — tabelas ainda não ativadas no Supabase. Os cursos de exemplo e tudo o que você
   cadastrar/comprar aqui ficam salvos <strong>só neste navegador</strong>; nenhuma venda real é registrada.
 </div>
 
@@ -213,37 +319,52 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
 
   <!-- ================= HOME / CATÁLOGO ================= -->
   <div id="view-home">
-    <div class="hero">
-      <h1>Cursos de tecnologia de <span class="grad">quem ensina de verdade</span></h1>
-      <p class="slogan">Aprendiva — aprenda com quem ensina de verdade.</p>
-      <p class="sub">Robótica, programação, IA e material pronto para professor, direto de quem ensina.
-        A vitrine de cursos de quem ensina tecnologia — feita por professor, para professor e aluno.</p>
-      <div class="hero-acoes">
-        <a class="btn btn-primario" href="#catalogo-titulo">Ver cursos</a>
-        <button class="btn" type="button" data-ir="vender">Quero vender meu curso</button>
+    <div class="hero revelar">
+      <div>
+        <span class="hero-etiqueta"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-aluno"></use></svg> Vitrine de cursos feita por professor</span>
+        <h1>Tecnologia que se aprende <span class="grad">fazendo</span>.</h1>
+        <p class="sub">Robótica, programação, IA e material pronto para professores — direto com quem ensina, com preço e condições claros antes de você clicar.</p>
+        <div class="hero-acoes">
+          <a class="btn btn-primario" href="#catalogo-titulo"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-catalogo"></use></svg>Ver cursos</a>
+          <button class="btn" type="button" data-ir="vender"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-vender"></use></svg>Vender meu curso — grátis</button>
+        </div>
+        <p class="hero-micro">Sem mensalidade para vender. Comissão de lançamento de <strong id="selo-comissao">8%</strong>, só quando vender.</p>
+        <div class="selos-hero" aria-label="Como funciona">
+          <span><svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-seguranca"></use></svg>Pagamento direto ao vendedor</span>
+          <span><svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Curso revisado antes de entrar</span>
+          <span><svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-relogio"></use></svg>Reembolso em até 7 dias</span>
+        </div>
       </div>
-      <div class="selos-hero" aria-label="Como funciona">
-        <span>🆓 Cadastro grátis para vender</span>
-        <span>💸 Comissão de lançamento: <strong id="selo-comissao">8%</strong> só quando vender</span>
-        <span>🚫 Sem mensalidade e sem taxa fixa por venda</span>
-        <span>↩️ Reembolso em até 7 dias</span>
+      <div class="hero-vitrine" aria-label="Produtos em destaque na vitrine">
+        <button type="button" class="mini-card mini-1" data-detalhe="vitrine-robotica" aria-label="Ver 10 Projetos de Robótica" style="text-align:left;color:var(--texto);font:inherit;cursor:pointer"><span class="mini-icone"><svg class="icone" width="25" height="25" aria-hidden="true" focusable="false"><use href="#i-robo"></use></svg></span><h3>10 Projetos de Robótica</h3><p>Planilha + tutoriais para começar</p><span class="preco">R$ 47,00</span></button>
+        <button type="button" class="mini-card mini-2" data-detalhe="vitrine-ia-sala" aria-label="Ver IA na Sala de Aula sem Bagunça" style="text-align:left;color:var(--texto);font:inherit;cursor:pointer"><span class="mini-icone"><svg class="icone" width="25" height="25" aria-hidden="true" focusable="false"><use href="#i-cerebro"></use></svg></span><h3>IA na Sala de Aula sem Bagunça</h3><p>Kit prático do professor</p><span class="preco">R$ 24,90</span></button>
+        <button type="button" class="mini-card mini-3" data-detalhe="vitrine-livro-magia" aria-label="Ver Livro de Colorir Escola de Magia" style="text-align:left;color:var(--texto);font:inherit;cursor:pointer"><span class="mini-icone"><svg class="icone" width="25" height="25" aria-hidden="true" focusable="false"><use href="#i-arte"></use></svg></span><h3>Livros de colorir</h3><p>PDF para imprimir em casa</p><span class="preco">R$ 19,90</span></button>
       </div>
     </div>
 
+    <div class="portas" aria-label="Quero aprender ou quero vender">
+      <article class="porta"><span class="mini-icone"><svg class="icone" width="27" height="27" aria-hidden="true" focusable="false"><use href="#i-aluno"></use></svg></span><h3>Quero aprender</h3>
+        <ol><li>Escolha o curso e veja preço e quem vende.</li><li>Pague direto ao vendedor, pelo link ou WhatsApp dele.</li><li>Ele libera seu acesso e dá o suporte.</li></ol>
+        <a class="btn btn-primario" href="#catalogo-titulo"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-busca"></use></svg>Explorar cursos</a></article>
+      <article class="porta"><span class="mini-icone"><svg class="icone" width="27" height="27" aria-hidden="true" focusable="false"><use href="#i-vender"></use></svg></span><h3>Quero vender</h3>
+        <ol><li>Cadastre grátis e monte seu curso em minutos.</li><li>A gente revisa; aprovado, ele entra na vitrine.</li><li>Vendeu? Você recebe direto e paga 8% depois — sem mensalidade.</li></ol>
+        <button class="btn" type="button" data-ir="vender"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-comissao"></use></svg>Cadastrar meu curso</button></article>
+    </div>
+
     <section class="bloco" aria-labelledby="catalogo-titulo">
-      <h2 id="catalogo-titulo">Catálogo</h2>
+      <h2 id="catalogo-titulo">Cursos na vitrine</h2>
       <p class="intro">Busque pelo nome ou filtre por categoria. O pagamento vai direto para o vendedor
         (link de pagamento ou WhatsApp dele) — a Aprendiva não segura o seu dinheiro.</p>
       <div class="busca-linha">
-        <label for="busca" class="sr-busca">Buscar curso
-          <input type="search" id="busca" placeholder="Buscar: robótica, Python, IA, colorir…" autocomplete="off">
-        </label>
+        <label for="busca" class="sr-only">Buscar curso</label>
+        <div class="busca-wrap"><svg class="icone" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-busca"></use></svg><input type="search" id="busca" placeholder="Buscar curso: robótica, Python, IA, colorir…" autocomplete="off"></div>
       </div>
+      <p class="tente">Tente: <button type="button" data-busca-sugerida="robótica">robótica</button> · <button type="button" data-busca-sugerida="Python">Python</button> · <button type="button" data-busca-sugerida="IA">IA</button> · <button type="button" data-busca-sugerida="colorir">colorir</button></p>
       <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
       <p id="catalogo-contagem" aria-live="polite" style="color:var(--suave)"></p>
       <div class="grade" id="catalogo"></div>
       <div class="vazio" id="catalogo-vazio" hidden>
-        <p><strong>Nenhum curso encontrado</strong> com essa busca/categoria.</p>
+        <span class="mini-icone"><svg class="icone" width="30" height="30" aria-hidden="true" focusable="false"><use href="#i-busca"></use></svg></span><p><strong>Nada por aqui com essa busca.</strong><br>Tente outra palavra ou limpe os filtros.</p>
         <button class="btn" type="button" id="limpar-filtros">Limpar busca e filtros</button>
       </div>
     </section>
@@ -252,13 +373,13 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
       <h2 id="como-titulo">Como funciona</h2>
       <p class="intro">Simples e honesto, sem letra miúda escondida.</p>
       <div class="passos">
-        <div class="passo"><span class="num">1</span><h3>Você escolhe o curso</h3>
+        <div class="passo"><span class="mini-icone"><svg class="icone" width="25" height="25" aria-hidden="true" focusable="false"><use href="#i-catalogo"></use></svg></span><span class="num"> 1</span><h3>Você escolhe o curso</h3>
           <p>Veja preço, descrição e quem vende antes de clicar. Sem avaliação inventada: só entra
              avaliação de aluno real.</p></div>
-        <div class="passo"><span class="num">2</span><h3>Paga direto ao vendedor</h3>
+        <div class="passo"><span class="mini-icone"><svg class="icone" width="25" height="25" aria-hidden="true" focusable="false"><use href="#i-seguranca"></use></svg></span><span class="num"> 2</span><h3>Paga direto ao vendedor</h3>
           <p>O botão de compra registra seu interesse e abre o link de pagamento ou o WhatsApp do
              vendedor. A plataforma não segura dinheiro nesta fase.</p></div>
-        <div class="passo"><span class="num">3</span><h3>O vendedor entrega e apoia</h3>
+        <div class="passo"><span class="mini-icone"><svg class="icone" width="25" height="25" aria-hidden="true" focusable="false"><use href="#i-suporte"></use></svg></span><span class="num"> 3</span><h3>O vendedor entrega e apoia</h3>
           <p>Acesso, suporte e reembolso em até 7 dias são do vendedor, nas condições anunciadas
              na página do curso.</p></div>
       </div>
@@ -273,13 +394,14 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
           por venda. A taxa do gateway do seu link de pagamento é à parte — você vê exatamente quanto
           sobra na calculadora antes de cadastrar. Não prometemos vendas: o resultado depende do seu
           curso, do preço e da sua divulgação.</p>
-        <button class="btn btn-primario" type="button" data-ir="vender">Cadastrar meu curso →</button>
+        <button class="btn btn-primario" type="button" data-ir="vender"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-vender"></use></svg>Cadastrar meu curso <svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-seta"></use></svg></button>
       </div>
     </section>
   </div>
 
   <!-- ================= VENDER ================= -->
   <div id="view-vender" hidden>
+    <button class="btn voltar" type="button" data-ir="home"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-voltar"></use></svg>Voltar ao catálogo</button>
     <section class="bloco" aria-labelledby="vender-titulo">
       <h2 id="vender-titulo">Coloque seu curso na vitrine</h2>
       <p class="intro">Cadastro grátis, <strong>8% de comissão só quando vender</strong> (lançamento; o percentual
@@ -289,9 +411,20 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
         painel e na fila do dono) e só aparece para compra após a revisão.</p>
 
       <div class="grade-2">
+        <div class="wizard" aria-label="Progresso do cadastro">
+          <div class="wizard-topo"><span id="wizard-rotulo">Passo 1 de 4 — Você</span><span><svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Leva poucos minutos</span></div>
+          <div class="barra-progresso" role="progressbar" aria-label="Progresso do cadastro" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="wizard-progresso"><span id="wizard-barra"></span></div>
+          <div class="passos-nav">
+            <button type="button" data-passo-ir="1" aria-current="step"><svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-entrar"></use></svg>Você</button>
+            <button type="button" data-passo-ir="2"><svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-aluno"></use></svg>Curso</button>
+            <button type="button" data-passo-ir="3"><svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-comissao"></use></svg>Preço</button>
+            <button type="button" data-passo-ir="4"><svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Revisão</button>
+          </div>
+          <p class="ajuda" id="rascunho-aviso" hidden><svg class="icone" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Rascunho salvo neste aparelho (só aqui, sem prazo automático). <button type="button" id="apagar-rascunho" class="btn btn-pequeno">Apagar rascunho</button></p>
+        </div>
         <form id="form-curso" novalidate>
-          <fieldset>
-            <legend>👤 Você, vendedor</legend>
+          <fieldset data-passo="1">
+            <legend><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-entrar"></use></svg>Você, vendedor</legend>
             <div class="campo"><label for="f-vendedor-nome">Seu nome (como aparece no curso) *</label>
               <input type="text" id="f-vendedor-nome" maxlength="120" autocomplete="name" placeholder="Ex.: Prof. Maria Silva">
               <p class="erro" data-erro="f-vendedor-nome"></p></div>
@@ -304,16 +437,16 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
                 <p class="ajuda">Com DDD. É para onde o aluno fala com você.</p>
                 <p class="erro" data-erro="f-whatsapp"></p></div>
             </div>
-            <p class="ajuda">🔒 <strong>Privacidade:</strong> usamos seu nome, e-mail e WhatsApp para criar/identificar
+            <p class="ajuda"><svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-seguranca"></use></svg> <strong>Privacidade:</strong> usamos seu nome, e-mail e WhatsApp para criar/identificar
               sua conta de vendedor, exibir seu nome e contato no curso aprovado e falar com você sobre
               moderação e comissão. Não vendemos seus dados. Para acessar, corrigir ou excluir seus dados,
               fale com o responsável, Matheus Bayer: WhatsApp (43) 99824-5660 ou
               matheusbayer04@gmail.com. Detalhes na aba
-              <button type="button" data-ir="termos" style="background:none;border:0;color:var(--ciano);cursor:pointer;font:inherit;padding:0;text-decoration:underline">Termos e privacidade</button>.</p>
+              <button type="button" data-ir="termos" style="background:none;border:0;color:var(--ciano);cursor:pointer;font:inherit;padding:12px 4px;min-height:48px;text-decoration:underline">Termos e privacidade</button>.</p>
           </fieldset>
 
-          <fieldset>
-            <legend>🎓 Seu curso</legend>
+          <fieldset data-passo="2">
+            <legend><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-aluno"></use></svg>Seu curso</legend>
             <div class="campo"><label for="f-titulo">Título do curso *</label>
               <input type="text" id="f-titulo" maxlength="120" placeholder="Ex.: Arduino do Zero para Professores">
               <p class="erro" data-erro="f-titulo"></p></div>
@@ -334,7 +467,7 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
                 </select></div>
             </div>
             <div class="dupla">
-              <div class="campo"><label for="f-emoji">Emoji da capa</label>
+              <div class="campo" hidden><label for="f-emoji">Ícone da capa (automático pela categoria)</label>
                 <select id="f-emoji">
                   <option>🎓</option><option>🤖</option><option>💻</option><option>🧠</option>
                   <option>📚</option><option>🎨</option><option>📈</option><option>🔐</option>
@@ -351,14 +484,14 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
               <input type="url" id="f-link" maxlength="500" placeholder="https://… (Mercado Pago, seu checkout)">
               <p class="ajuda">O aluno paga <strong>direto para você</strong> nesse link. Sem link, a compra vai
                 para o seu WhatsApp. Pelo menos um dos dois é obrigatório.
-                ⚠️ <strong>Taxa dobrada:</strong> se o link for de outra plataforma que já cobra percentual/fixo
+                <svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-alerta"></use></svg> <strong>Taxa dobrada:</strong> se o link for de outra plataforma que já cobra percentual/fixo
                 por venda (ex.: Hotmart), você paga aquela taxa <strong>mais</strong> os 8% da Aprendiva.
                 Confira antes de colar o link.</p>
               <p class="erro" data-erro="f-link"></p></div>
           </fieldset>
 
-          <fieldset>
-            <legend>🧮 Quanto sobra para você</legend>
+          <fieldset data-passo="3">
+            <legend><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-comissao"></use></svg>Quanto sobra para você</legend>
             <div class="dupla">
               <div class="campo"><label for="f-meio">Meio de pagamento (simulação)</label>
                 <select id="f-meio">
@@ -378,7 +511,7 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
               taxa real do seu link/checkout. O valor final depende do meio de pagamento escolhido pelo aluno
               e de eventuais reembolsos. Impostos, entrega e suporte são por sua conta. A Aprendiva não
               garante vendas.</p>
-            <p class="ajuda" style="color:var(--suave)"><strong>Comparativo honesto:</strong> a referência
+            <details class="ajuda-caixa"><summary><svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-painel"></use></svg>Comparar com outras plataformas</summary><p class="ajuda" style="color:var(--suave)"><strong>Comparativo honesto:</strong> a referência
               9,9% + R$ 2,49 é a taxa da Hotmart para vendas em reais acima de R$ 10, segundo a central de
               ajuda oficial dela conferida em 26/12/2026 (pode mudar; confira na fonte). No Pix a Aprendiva
               tende a sair mais barata, mas <strong>no cartão pode perder</strong>: num curso de R$ 97,00 no cartão
@@ -386,9 +519,12 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
               R$ 47,00 custa R$ 8,46 aqui contra R$ 7,14 lá. E os serviços <strong>não são idênticos</strong> nesta
               fase: a referência inclui o checkout/estrutura daquela plataforma, enquanto a Aprendiva é uma
               vitrine — pagamento, entrega, suporte e reembolso são do vendedor, sem checkout próprio nem
-              área de membros por enquanto.</p>
+              área de membros por enquanto.</p></details>
           </fieldset>
 
+          <div data-passo="4" hidden>
+            <h3 style="font-family:var(--display)"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Revisão e aceite</h3>
+            <p style="color:var(--suave)">Confira a prévia ao lado, a conta do passo anterior e aceite os termos para enviar para aprovação.</p>
           <div class="aceite">
             <input type="checkbox" id="f-aceite">
             <label for="f-aceite">Li e aceito os Termos do Vendedor (na aba “Termos” acima):
@@ -403,12 +539,17 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
           </div>
           <p class="erro" data-erro="f-aceite"></p>
           <p class="erro" id="form-curso-erro" role="alert"></p>
-          <button class="btn btn-primario" type="submit" id="btn-salvar-curso" style="width:100%">Cadastrar curso →</button>
+          <button class="btn btn-primario" type="submit" id="btn-salvar-curso" style="width:100%">Cadastrar curso</button>
           <button class="btn" type="button" id="btn-cancelar-edicao" hidden style="width:100%;margin-top:10px">Cancelar edição</button>
+          </div>
+          <div class="wizard-acoes">
+            <button class="btn" type="button" id="wizard-voltar" hidden><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-voltar"></use></svg>Voltar</button>
+            <button class="btn btn-primario" type="button" id="wizard-continuar">Continuar<svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-seta"></use></svg></button>
+          </div>
         </form>
 
-        <div>
-          <h3 style="font-family:var(--display);margin-top:0">👀 Prévia ao vivo</h3>
+        <div class="previa-fixa">
+          <h3 style="font-family:var(--display);margin-top:0"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-olho"></use></svg> Prévia ao vivo</h3>
           <p style="color:var(--suave)">É assim que seu curso aparece no catálogo <strong>depois de aprovado</strong>
             (enquanto estiver pendente, ele fica fora do catálogo público):</p>
           <div id="previa"></div>
@@ -428,6 +569,7 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
 
   <!-- ================= PAINEL DO VENDEDOR ================= -->
   <div id="view-painel" hidden>
+    <button class="btn voltar" type="button" data-ir="home"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-voltar"></use></svg>Voltar ao catálogo</button>
     <section class="bloco" aria-labelledby="painel-titulo">
       <h2 id="painel-titulo">Painel do vendedor</h2>
       <p class="intro" id="painel-intro">Aqui você acompanha seus cursos, os interesses/pedidos e as vendas
@@ -444,7 +586,7 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
           <p style="color:var(--suave)">Vendeu de verdade pelo seu link/WhatsApp? Declare aqui: a venda nasce
             como <strong>registrada</strong> (aguardando conferência do dono) e a comissão só é cobrada depois
             da liquidação + 7 dias de arrependimento. O preço é o do curso — o servidor confere.
-            🔒 Os dados do comprador são usados só para registrar a venda/comissão e contato sobre ela.</p>
+            <svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-seguranca"></use></svg> Os dados do comprador são usados só para registrar a venda/comissão e contato sobre ela.</p>
           <input type="hidden" id="dv-pedido" value="">
           <div class="campo"><label for="dv-curso">Curso vendido *</label>
             <select id="dv-curso"></select><p class="erro" data-erro="dv-curso"></p></div>
@@ -466,7 +608,7 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
               <p class="erro" data-erro="dv-taxa"></p></div>
           </div>
           <p class="erro" id="dv-erro" role="alert"></p>
-          <button class="btn btn-primario" type="submit" style="width:100%">Declarar venda →</button>
+          <button class="btn btn-primario" type="submit" style="width:100%">Declarar venda</button>
         </form>
       </div>
       <h3 style="font-family:var(--display);margin-top:34px">Minhas vendas declaradas/confirmadas e comissão</h3>
@@ -476,6 +618,7 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
 
   <!-- ================= ÁREA DO ALUNO ================= -->
   <div id="view-aluno" hidden>
+    <button class="btn voltar" type="button" data-ir="home"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-voltar"></use></svg>Voltar ao catálogo</button>
     <section class="bloco" aria-labelledby="aluno-titulo">
       <h2 id="aluno-titulo">Área do aluno</h2>
       <p class="intro">Seus interesses/pedidos registrados neste navegador. O acesso ao conteúdo é liberado
@@ -487,6 +630,7 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
 
   <!-- ================= PAINEL DO DONO ================= -->
   <div id="view-dono" hidden>
+    <button class="btn voltar" type="button" data-ir="home"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-voltar"></use></svg>Voltar ao catálogo</button>
     <section class="bloco" aria-labelledby="dono-titulo">
       <h2 id="dono-titulo">Painel do dono <span class="selo amarelo" id="dono-selo">demo local</span></h2>
       <p class="intro" id="dono-intro">Demonstração local: mostra só os dados salvos <strong>neste navegador</strong>.
@@ -505,6 +649,7 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
 
   <!-- ================= LOGIN ================= -->
   <div id="view-login" hidden>
+    <button class="btn voltar" type="button" data-ir="home"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-voltar"></use></svg>Voltar ao catálogo</button>
     <section class="bloco" aria-labelledby="login-titulo">
       <h2 id="login-titulo">Entrar / criar conta</h2>
       <p class="intro">Conta com e-mail e senha via Supabase Auth (a senha nunca fica guardada nesta página).
@@ -523,7 +668,7 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
             <p class="erro" data-erro="l-senha"></p></div>
           <div class="campo"><label for="l-tipo">Quero usar como</label>
             <select id="l-tipo"><option value="aluno">Aluno</option><option value="vendedor">Vendedor (professor)</option></select></div>
-          <p class="ajuda" style="color:var(--suave)">🔒 <strong>Privacidade:</strong> nome, e-mail e tipo de conta
+          <p class="ajuda" style="color:var(--suave)"><svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-seguranca"></use></svg> <strong>Privacidade:</strong> nome, e-mail e tipo de conta
             são usados para criar seu acesso, identificar seus cursos/pedidos e falar com você sobre a
             plataforma. A senha fica só no Supabase Auth, nunca nesta página. Não vendemos seus dados.
             Acesso, correção ou exclusão: Matheus Bayer, WhatsApp (43) 99824-5660 ou
@@ -549,7 +694,7 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
           <h3 style="margin-top:0;font-family:var(--display)">Modo demonstração local (sem senha)</h3>
           <p style="color:var(--suave)">Para testar agora: informe nome e e-mail. Fica salvo só neste
             navegador, sem senha, e não cria conta de verdade nem registra venda real.
-            🔒 No modo demo seus dados não saem deste navegador; apagar os dados do site no navegador
+            <svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-seguranca"></use></svg> No modo demo seus dados não saem deste navegador; apagar os dados do site no navegador
             apaga tudo.</p>
           <div class="campo"><label for="d-nome">Nome *</label>
             <input type="text" id="d-nome" maxlength="120" placeholder="Seu nome">
@@ -565,6 +710,7 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
 
   <!-- ================= TERMOS ================= -->
   <div id="view-termos" hidden>
+    <button class="btn voltar" type="button" data-ir="home"><svg class="icone" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-voltar"></use></svg>Voltar ao catálogo</button>
     <section class="bloco termos" aria-labelledby="termos-titulo">
       <h2 id="termos-titulo">Termos, privacidade, reembolso e suporte</h2>
       <p class="intro">Resumo em linguagem simples. Antes de valer para cobrança de terceiros, estes termos
@@ -662,7 +808,7 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
   </div>
 
   <footer>
-    <p><strong style="color:var(--texto)">▶ Aprendiva</strong> — aprenda com quem ensina de verdade.<br>
+    <p><strong style="color:var(--texto)"><svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg> Aprendiva</strong> — aprenda com quem ensina de verdade.<br>
       Feito por Matheus Bayer — Ibaiti-PR. Vitrine de cursos de professores independentes;
       pagamento direto ao vendedor nesta fase.</p>
     <div class="links">
@@ -676,10 +822,17 @@ footer .links button,footer .links a{min-height:48px;display:inline-flex;align-i
   </footer>
 </main>
 
+<nav class="barra-inferior" aria-label="Atalhos">
+  <button type="button" data-ir="home" data-barra="home" aria-current="page"><svg class="icone" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-inicio"></use></svg>Início</button>
+  <button type="button" data-buscar-barra="1" data-barra="buscar"><svg class="icone" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-busca"></use></svg>Buscar</button>
+  <button type="button" data-ir="vender" data-barra="vender"><svg class="icone" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-vender"></use></svg>Vender</button>
+  <button type="button" data-ir="login" data-barra="login"><svg class="icone" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-entrar"></use></svg>Conta</button>
+</nav>
+
 <!-- ================= MODAL DETALHE / COMPRA ================= -->
 <div class="modal-fundo" id="modal-fundo" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detalhe-titulo">
-    <button class="fechar" type="button" id="modal-fechar" aria-label="Fechar detalhe do curso">✕</button>
+    <button class="fechar" type="button" id="modal-fechar" aria-label="Fechar detalhe do curso"><svg class="icone" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-fechar"></use></svg></button>
     <div id="detalhe-conteudo"></div>
   </div>
 </div>
@@ -759,6 +912,10 @@ const CURSOS_VITRINE = [
 ];
 
 /* ---------------- utilidades ---------------- */
+const ICONES_CATEGORIA = {"Robótica":"robo","Programação":"codigo","IA":"cerebro","Para professores":"aluno","Criatividade":"arte","Negócios":"negocios","Outros":"catalogo","Todas":"filtro"};
+function icone(nome, tamanho){
+  return '<svg class="icone" width="'+(tamanho||20)+'" height="'+(tamanho||20)+'" aria-hidden="true" focusable="false"><use href="#i-'+nome+'"></use></svg>';
+}
 function esc(v){
   return String(v == null ? "" : v)
     .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
@@ -1054,8 +1211,8 @@ async function carregarPaineisRemotos(){
 function capaHTML(curso, grande){
   const selos = [];
   if(Number(curso.preco) === 0) selos.push('<span class="selo verde">Grátis</span>');
-  if(curso.do_dono) selos.push('<span class="selo rosa">⭐ Do Matheus</span>');
-  if(curso.status === "pendente") selos.push('<span class="selo amarelo">⏳ Pendente de aprovação</span>');
+  if(curso.do_dono) selos.push('<span class="selo rosa">'+icone("check",14)+' Do Matheus</span>');
+  if(curso.status === "pendente") selos.push('<span class="selo amarelo">'+icone("relogio",14)+' Pendente de aprovação</span>');
   const selo = selos.length ? '<span style="position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap">'+selos.join("")+"</span>" : "";
   if(curso.capa_url && urlHttpsValida(curso.capa_url)){
     return '<div class="capa">'+selo+'<img src="'+esc(curso.capa_url)+'" alt="Capa do curso '+esc(curso.titulo)+'" loading="lazy" referrerpolicy="no-referrer"></div>';
@@ -1069,28 +1226,32 @@ function capaHTML(curso, grande){
     : (GRADIENTES[curso.categoria] || "linear-gradient(135deg,#8B5CFF,#160A3D)");
   const estilo = "background:"+fundo;
   return '<div class="capa" style="'+estilo+'" aria-hidden="true">'+selo+
-    "<span>"+esc(curso.capa_emoji||"🎓")+"</span></div>";
+    '<span class="capa-icone">'+icone(ICONES_CATEGORIA[curso.categoria]||"catalogo",50)+'</span>'+
+    "</div>";
 }
 function cardHTML(curso){
   const preco = Number(curso.preco)||0;
   return '<article class="card">'+capaHTML(curso)+
     '<div class="card-corpo">'+
-      '<span class="card-cat">'+esc(curso.categoria||"Outros")+"</span>"+
+      '<span class="card-cat">'+icone(ICONES_CATEGORIA[curso.categoria]||"categoria",17)+esc(curso.categoria||"Outros")+"</span>"+
       "<h3>"+esc(curso.titulo)+"</h3>"+
       '<p class="vendedor">por <strong>'+esc(curso.vendedor_nome||"Vendedor")+"</strong>"+
         (curso.do_dono ? " · dono da Aprendiva" : "")+"</p>"+
       '<p class="desc">'+esc(curso.descricao)+"</p>"+
       '<div class="card-rodape">'+
         '<span class="preco'+(preco===0?" gratis":"")+'">'+(preco===0?"Grátis":moeda(preco))+"</span>"+
-        '<button class="btn btn-primario btn-pequeno" type="button" data-detalhe="'+esc(curso.id)+'">Ver curso →</button>'+
+        (curso.id==="previa"
+          ? '<button class="btn btn-primario btn-pequeno" type="button" disabled aria-disabled="true">'+icone("olho",18)+'Prévia</button>'
+          : '<button class="btn btn-primario btn-pequeno" type="button" data-detalhe="'+esc(curso.id)+'" aria-label="Ver curso '+esc(curso.titulo)+'">Ver curso '+icone("seta",18)+'</button>')+
       "</div>"+
+      '<p class="paga-direto">'+icone("seguranca",16)+'Pagamento direto ao vendedor</p>'+
     "</div></article>";
 }
 function renderChips(){
   $("chips").innerHTML = CATEGORIAS.map(function(cat){
     const ativo = estado.categoria === cat;
     return '<button class="chip" type="button" data-categoria="'+esc(cat)+
-      '" aria-pressed="'+(ativo?"true":"false")+'">'+esc(cat)+"</button>";
+      '" aria-pressed="'+(ativo?"true":"false")+'">'+icone(ICONES_CATEGORIA[cat]||"categoria",17)+esc(cat)+"</button>";
   }).join("");
 }
 function renderCatalogo(){
@@ -1116,13 +1277,13 @@ function abrirDetalhe(id){
   $("detalhe-conteudo").innerHTML =
     capaHTML(curso, true) +
     '<div class="modal-corpo">' +
-      '<span class="card-cat">'+esc(curso.categoria||"Outros")+"</span>" +
+      '<span class="card-cat">'+icone(ICONES_CATEGORIA[curso.categoria]||"categoria",17)+esc(curso.categoria||"Outros")+"</span>" +
       '<h2 id="detalhe-titulo">'+esc(curso.titulo)+"</h2>" +
       '<p style="color:var(--suave);margin:0 0 12px">por <strong style="color:var(--texto)">'+
         esc(curso.vendedor_nome||"Vendedor")+"</strong>"+
         (curso.do_dono ? " · professor de robótica, IA e programação em Ibaiti-PR, dono da Aprendiva" : "")+"</p>" +
       (curso.status !== "aprovado"
-        ? '<p class="aviso">⏳ <strong>Em análise — ainda não está à venda.</strong> Este curso está '+
+        ? '<p class="aviso">'+icone("relogio",18)+' <strong>Em análise — ainda não está à venda.</strong> Este curso está '+
           esc(curso.status === "oculto" ? "oculto" : "pendente de aprovação")+
           ", fora do catálogo público, e só pode ser comprado depois que o dono aprovar. "+
           "Você está vendo esta prévia pelo painel do vendedor/fila do dono.</p>"
@@ -1149,7 +1310,7 @@ function abrirDetalhe(id){
           '<input type="tel" id="b-whatsapp" autocomplete="tel" placeholder="(43) 99999-9999">' +
           '<p class="ajuda">Compartilhado só com o vendedor deste curso, para ele liberar seu acesso.</p>' +
           '<p class="erro" data-erro="b-whatsapp"></p></div>' +
-        '<p class="ajuda">🔒 <strong>Privacidade:</strong> nome, e-mail e WhatsApp (se informar) são usados só '+
+        '<p class="ajuda"><svg class="icone" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-seguranca"></use></svg> <strong>Privacidade:</strong> nome, e-mail e WhatsApp (se informar) são usados só '+
           "para registrar seu interesse e compartilhados com o vendedor deste curso, para ele liberar seu "+
           "acesso e dar suporte. Não vendemos seus dados nem coletamos dado de cartão. Acesso, correção ou "+
           "exclusão: Matheus Bayer, WhatsApp (43) 99824-5660 ou matheusbayer04@gmail.com — detalhes na aba "+
@@ -1168,21 +1329,28 @@ function abrirDetalhe(id){
             " — paga pelo vendedor, não é taxa extra para você</span>" : "") +
         "</div>" +
         '<button class="btn btn-primario" type="submit" id="btn-comprar" style="width:100%">'+
-          (preco===0 ? "Quero este curso grátis →" : "Comprar — ir para o pagamento do vendedor →")+"</button>" +
+          (preco===0 ? "Quero este curso grátis" : "Comprar — ir para o pagamento do vendedor")+"</button>" +
         '<p class="erro" id="compra-erro" role="alert"></p>' +
       "</form>") +
     "</div>";
   $("modal-fundo").hidden = false;
-  const nome = $("b-nome"); if(nome) nome.focus();
+  focoAntesModal = document.activeElement;
+  document.body.style.overflow = "hidden";
+  const nome = $("b-nome");
+  if(nome) nome.focus(); else $("modal-fechar").focus();
   const formCompra = $("form-compra");
   if(formCompra) formCompra.addEventListener("submit", function(ev){
     ev.preventDefault();
     comprar(curso);
   });
 }
+let focoAntesModal = null;
 function fecharDetalhe(){
   $("modal-fundo").hidden = true;
   estado.cursoAbertoId = null;
+  document.body.style.overflow = "";
+  if(focoAntesModal && focoAntesModal.focus) focoAntesModal.focus();
+  focoAntesModal = null;
 }
 async function registrarPedidoSupabase(curso, comprador){
   /* Só curso remoto (uuid de plat_cursos) aceita pedido: o banco exige FK
@@ -1386,7 +1554,14 @@ async function salvarCurso(ev){
   const d = lerFormularioCurso();
   $("form-curso-erro").textContent = "";
   if(!validarFormularioCurso(d)){
-    $("form-curso-erro").textContent = "Confira os campos marcados acima e tente de novo.";
+    $("form-curso-erro").textContent = "Confira os campos marcados e tente de novo.";
+    const erroEl = document.querySelector("#form-curso [data-erro]:not(:empty)");
+    if(erroEl){
+      const idErro = erroEl.getAttribute("data-erro");
+      const donoPasso = Object.keys(PASSO_CAMPOS).find(function(k){ return PASSO_CAMPOS[k].indexOf(idErro) >= 0; });
+      if(donoPasso) irParaPasso(Number(donoPasso));
+      const campoErro = $(idErro); if(campoErro) campoErro.focus();
+    }
     return;
   }
   const editando = estado.editandoId
@@ -1414,10 +1589,13 @@ async function salvarCurso(ev){
     estado.cursosLocais.unshift(curso);
   }
   salvarLocais();
+  try{ localStorage.removeItem("aprendiva_rascunho_curso"); }catch(e){}
+  $("rascunho-aviso").hidden = true;
   estado.editandoId = null;
-  $("btn-salvar-curso").textContent = "Cadastrar curso →";
+  $("btn-salvar-curso").textContent = "Cadastrar curso";
   $("btn-cancelar-edicao").hidden = true;
   renderCatalogo(); renderPainel(); renderDono();
+  $("form-curso").reset(); $("f-taxa-gateway").value = "1"; irParaPasso(1);
   toast((editando ? "Curso atualizado" : "Recebido! Curso cadastrado") +
     " como pendente de aprovação — fica FORA do catálogo público até o dono aprovar; "+
     "visível no seu painel e na fila do dono" +
@@ -1441,9 +1619,10 @@ function editarCurso(id){
   $("f-capa-url").value = c.capa_url || "";
   $("f-link").value = c.link_pagamento || "";
   $("f-aceite").checked = true;
-  $("btn-salvar-curso").textContent = "Salvar alterações (volta para revisão) →";
+  $("btn-salvar-curso").textContent = "Salvar alterações (volta para revisão)";
   $("btn-cancelar-edicao").hidden = false;
   renderPrevia();
+  irParaPasso(1);
   mostrarView("vender");
   toast("Editando \""+c.titulo+"\". Ao salvar, ele volta para pendente de aprovação.");
 }
@@ -1474,7 +1653,10 @@ async function removerCurso(id){
 /* ---------------- painéis ---------------- */
 function totaisHTML(itens){
   return itens.map(function(t){
-    return '<div class="total"><div class="rotulo">'+esc(t[0])+'</div><div class="valor">'+esc(t[1])+"</div></div>";
+    const rotulo = String(t[0]).toLowerCase();
+    const nomeIcone = rotulo.indexOf("comiss")>=0 ? "comissao" : rotulo.indexOf("venda")>=0 ? "preco" :
+      rotulo.indexOf("pendente")>=0 ? "relogio" : rotulo.indexOf("pedido")>=0 || rotulo.indexOf("interesse")>=0 ? "suporte" : "painel";
+    return '<div class="total"><span class="mini-icone">'+icone(nomeIcone,24)+'</span><div><div class="rotulo">'+esc(t[0])+'</div><div class="valor">'+esc(t[1])+"</div></div></div>";
   }).join("");
 }
 function pedidosDosMeusCursos(){
@@ -1577,7 +1759,7 @@ function renderPainel(){
     const rotulo = c.status === "aprovado" ? "No ar no catálogo"
       : c.status === "oculto" ? "Oculto — fora do catálogo"
       : "Pendente de aprovação — fora do catálogo";
-    return '<div class="item"><h4>'+esc(c.capa_emoji||"🎓")+" "+esc(c.titulo)+
+    return '<div class="item"><h4>'+icone(ICONES_CATEGORIA[c.categoria]||"catalogo",20)+" "+esc(c.titulo)+
       ' <span class="selo '+(c.status==="aprovado"?"verde":"amarelo")+'">'+esc(rotulo)+"</span>"+
       (c.remoto ? ' <span class="selo">Supabase</span>' : ' <span class="selo amarelo">demo local</span>')+"</h4>"+
       "<p>"+esc(c.categoria)+" · "+moeda(c.preco)+" · por "+esc(c.vendedor_nome)+"</p>"+
@@ -1590,7 +1772,7 @@ function renderPainel(){
       "</div></div>";
   }).join("") :
     '<div class="vazio"><p>Você ainda não cadastrou nenhum curso.</p>'+
-    '<button class="btn btn-primario" type="button" data-ir="vender">Cadastrar meu primeiro curso →</button></div>';
+    '<button class="btn btn-primario" type="button" data-ir="vender">Cadastrar meu primeiro curso</button></div>';
 
   const interessesHTML = interessesRemotos.map(function(p){
     const curso = meus.find(function(c){ return c.id === p.curso_id; });
@@ -1601,7 +1783,7 @@ function renderPainel(){
       "<p>Status: <strong>interesse/pedido — não é venda</strong>, sem comissão. "+
       "Se a pessoa pagou de verdade, declare a venda.</p>"+
       (podeDeclarar ? '<div class="acoes"><button class="btn btn-pequeno btn-primario" type="button" '+
-        'data-declarar-pedido="'+esc(p.id)+'">Declarar venda deste pedido →</button></div>' : "")+
+        'data-declarar-pedido="'+esc(p.id)+'">Declarar venda deste pedido</button></div>' : "")+
       "</div>";
   }).concat(interessesLocais.map(function(p){
     const jaDeclarada = vendasSimuladas.some(function(v){ return v.pedido_id === p.id; });
@@ -1613,7 +1795,7 @@ function renderPainel(){
       (jaDeclarada
         ? "<p>Venda simulada já declarada a partir deste pedido (veja abaixo).</p>"
         : '<div class="acoes"><button class="btn btn-pequeno" type="button" data-declarar-local="'+
-          esc(p.id)+'">Declarar venda (simulação local) →</button></div>')+
+          esc(p.id)+'">Declarar venda (simulação local)</button></div>')+
       "</div>";
   })).join("");
   $("painel-interesses").innerHTML = interessesHTML ||
@@ -1732,7 +1914,7 @@ function renderAluno(){
       "</div></div>";
   }).join("") :
     '<div class="vazio"><p>Você ainda não registrou interesse em nenhum curso.</p>'+
-    '<button class="btn btn-primario" type="button" data-ir="home">Ver o catálogo →</button></div>';
+    '<button class="btn btn-primario" type="button" data-ir="home">Ver o catálogo</button></div>';
 }
 function renderDono(){
   const admin = ehAdminRemoto();
@@ -1797,25 +1979,25 @@ function renderDono(){
   ]);
   $("dono-pendentes").innerHTML =
     (pendentesRemotos.map(function(c){
-      return '<div class="item"><h4>'+esc(c.capa_emoji||"🎓")+" "+esc(c.titulo)+
+      return '<div class="item"><h4>'+icone(ICONES_CATEGORIA[c.categoria]||"catalogo",20)+" "+esc(c.titulo)+
         ' <span class="selo">Supabase</span></h4>'+
         "<p>"+esc(c.categoria)+" · "+moeda(c.preco)+" · vendedor: "+
           esc(estado.perfisRemotos[c.vendedor_id] || c.vendedor_id)+"</p><p>"+esc(c.descricao)+"</p>"+
         "<p>Pagamento: "+(c.link_pagamento ? esc(c.link_pagamento)
           : "WhatsApp "+esc(c.contato_whatsapp||"—"))+"</p>"+
         '<div class="acoes">'+
-          '<button class="btn btn-pequeno btn-primario" type="button" data-aprovar-remoto="'+esc(c.id)+'">✅ Aprovar no Supabase</button>'+
+          '<button class="btn btn-pequeno btn-primario" type="button" data-aprovar-remoto="'+esc(c.id)+'">'+icone('check',18)+'Aprovar no Supabase</button>'+
           '<button class="btn btn-pequeno btn-perigo" type="button" data-ocultar-remoto="'+esc(c.id)+'">Ocultar no Supabase</button>'+
         "</div></div>";
     }).concat(pendentesLocais.map(function(c){
-      return '<div class="item"><h4>'+esc(c.capa_emoji||"🎓")+" "+esc(c.titulo)+
+      return '<div class="item"><h4>'+icone(ICONES_CATEGORIA[c.categoria]||"catalogo",20)+" "+esc(c.titulo)+
         ' <span class="selo amarelo">demo local</span></h4>'+
         "<p>"+esc(c.categoria)+" · "+moeda(c.preco)+" · vendedor: "+esc(c.vendedor_nome)+
         " ("+esc(c.vendedor_email)+")</p><p>"+esc(c.descricao)+"</p>"+
         "<p>Pagamento: "+(c.link_pagamento ? esc(c.link_pagamento)
           : "WhatsApp "+esc(c.contato_whatsapp||"—"))+"</p>"+
         '<div class="acoes">'+
-          '<button class="btn btn-pequeno btn-primario" type="button" data-aprovar="'+esc(c.id)+'">✅ Aprovar (local)</button>'+
+          '<button class="btn btn-pequeno btn-primario" type="button" data-aprovar="'+esc(c.id)+'">'+icone('check',18)+'Aprovar (local)</button>'+
           '<button class="btn btn-pequeno" type="button" data-detalhe="'+esc(c.id)+'">Ver prévia</button>'+
           '<button class="btn btn-pequeno btn-perigo" type="button" data-ocultar="'+esc(c.id)+'">Ocultar</button>'+
         "</div></div>";
@@ -1894,13 +2076,13 @@ function atualizarStatusVendaLocal(id, novoStatus){
 function atualizarChipUsuario(){
   const chip = $("usuario-chip"), nav = $("nav-login"), sair = $("btn-sair");
   if(estado.usuario){
-    chip.textContent = "👤 " + estado.usuario.nome +
+    chip.textContent = estado.usuario.nome +
       (estado.usuario.modo === "demo" ? " (demo local)" : "");
-    nav.textContent = "Minha conta";
+    nav.innerHTML = icone("entrar",20)+"<span>Minha conta</span>";
     if(sair) sair.hidden = false;
   }else{
     chip.textContent = "";
-    nav.textContent = "Entrar";
+    nav.innerHTML = icone("entrar",20)+"<span>Entrar</span>";
     if(sair) sair.hidden = true;
   }
 }
@@ -2025,7 +2207,13 @@ function mostrarView(nome){
   if(nome === "aluno") renderAluno();
   if(nome === "vender") renderPrevia();
   if(nome === "home") renderCatalogo();
-  window.scrollTo({top:0, behavior:"smooth"});
+  document.querySelectorAll(".barra-inferior button[data-barra]").forEach(function(b){
+    if(b.getAttribute("data-barra") === nome) b.setAttribute("aria-current","page");
+    else b.removeAttribute("aria-current");
+  });
+  document.querySelectorAll("details.menu-mais[open]").forEach(function(d){ d.removeAttribute("open"); });
+  try{ history.replaceState(null,"","#/"+nome); }catch(e){}
+  window.scrollTo({top:0, behavior:"auto"});
 }
 
 /* ---------------- eventos ---------------- */
@@ -2034,9 +2222,18 @@ document.addEventListener("click", function(ev){
     "[data-view],[data-ir],[data-categoria],[data-detalhe],[data-editar],[data-remover]," +
     "[data-aprovar],[data-ocultar],[data-aprovar-remoto],[data-ocultar-remoto]," +
     "[data-declarar-pedido],[data-declarar-local]," +
-    "[data-status-venda-remota],[data-status-venda-local]");
+    "[data-status-venda-remota],[data-status-venda-local],[data-busca-sugerida],[data-buscar-barra]");
   if(!alvo) return;
-  if(alvo.hasAttribute("data-view")) mostrarView(alvo.getAttribute("data-view"));
+  if(alvo.hasAttribute("data-buscar-barra")){
+    mostrarView("home");
+    setTimeout(function(){ $("busca").scrollIntoView({behavior:"smooth",block:"center"}); $("busca").focus({preventScroll:true}); },60);
+  }
+  else if(alvo.hasAttribute("data-busca-sugerida")){
+    estado.busca = alvo.getAttribute("data-busca-sugerida");
+    $("busca").value = estado.busca; renderCatalogo();
+    $("catalogo-titulo").scrollIntoView({behavior:"smooth"});
+  }
+  else if(alvo.hasAttribute("data-view")) mostrarView(alvo.getAttribute("data-view"));
   else if(alvo.hasAttribute("data-ir")) mostrarView(alvo.getAttribute("data-ir"));
   else if(alvo.hasAttribute("data-categoria")){
     estado.categoria = alvo.getAttribute("data-categoria");
@@ -2094,9 +2291,12 @@ $("form-curso").addEventListener("submit", salvarCurso);
 $("form-declarar-venda").addEventListener("submit", declararVendaRemota);
 $("btn-cancelar-edicao").addEventListener("click", function(){
   estado.editandoId = null;
+  try{ localStorage.removeItem("aprendiva_rascunho_curso"); }catch(e){}
+  $("rascunho-aviso").hidden = true;
   $("form-curso").reset();
+  irParaPasso(1);
   $("f-taxa-gateway").value = "1";
-  $("btn-salvar-curso").textContent = "Cadastrar curso →";
+  $("btn-salvar-curso").textContent = "Cadastrar curso";
   $("btn-cancelar-edicao").hidden = true;
   renderPrevia();
   mostrarView("painel");
@@ -2110,7 +2310,105 @@ $("modal-fundo").addEventListener("click", function(ev){
   if(ev.target === this) fecharDetalhe();
 });
 document.addEventListener("keydown", function(ev){
-  if(ev.key === "Escape" && !$("modal-fundo").hidden) fecharDetalhe();
+  if($("modal-fundo").hidden) return;
+  if(ev.key === "Escape"){ fecharDetalhe(); return; }
+  if(ev.key === "Tab"){
+    const focaveis = Array.from($("modal-fundo").querySelectorAll(
+      "button:not([disabled]),input,select,textarea,a[href]"))
+      .filter(function(el){ return el.offsetParent !== null || el === document.activeElement; });
+    if(!focaveis.length) return;
+    const primeiro = focaveis[0], ultimo = focaveis[focaveis.length-1];
+    if(ev.shiftKey && document.activeElement === primeiro){ ev.preventDefault(); ultimo.focus(); }
+    else if(!ev.shiftKey && document.activeElement === ultimo){ ev.preventDefault(); primeiro.focus(); }
+  }
+});
+
+
+/* ---------------- cadastro guiado em passos + rascunho ---------------- */
+let passoAtual = 1;
+const PASSO_CAMPOS = {1:["f-vendedor-nome","f-vendedor-email","f-whatsapp"],
+  2:["f-titulo","f-descricao","f-preco","f-capa-url","f-link"],
+  3:["f-taxa-gateway"], 4:["f-aceite"]};
+const PASSO_NOMES = {1:"Você",2:"Seu curso",3:"Preço e comissão",4:"Revisão"};
+function irParaPasso(n){
+  passoAtual = Math.max(1, Math.min(4, n));
+  document.querySelectorAll("#form-curso [data-passo]").forEach(function(el){
+    el.hidden = Number(el.getAttribute("data-passo")) !== passoAtual;
+  });
+  document.querySelectorAll("[data-passo-ir]").forEach(function(b){
+    const p = Number(b.getAttribute("data-passo-ir"));
+    if(p === passoAtual) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current");
+    b.classList.toggle("feito", p < passoAtual);
+  });
+  $("wizard-rotulo").textContent = "Passo " + passoAtual + " de 4 — " + PASSO_NOMES[passoAtual];
+  $("wizard-barra").style.width = (passoAtual*25) + "%";
+  $("wizard-progresso").setAttribute("aria-valuenow", String(passoAtual));
+  $("wizard-voltar").hidden = passoAtual === 1;
+  $("wizard-continuar").hidden = passoAtual === 4;
+  renderPrevia();
+}
+function validarPasso(n){
+  const d = lerFormularioCurso();
+  const antes = {};
+  document.querySelectorAll("#form-curso [data-erro]").forEach(function(el){
+    antes[el.getAttribute("data-erro")] = el.textContent;
+  });
+  validarFormularioCurso(d);
+  let ok = true, primeiro = null;
+  (PASSO_CAMPOS[n]||[]).forEach(function(id){
+    const erro = document.querySelector('#form-curso [data-erro="'+id+'"]');
+    const campo = $(id);
+    const invalido = !!(erro && erro.textContent);
+    if(campo && campo.closest(".campo")) campo.closest(".campo").classList.toggle("campo-invalido", invalido);
+    if(invalido){ ok = false; if(!primeiro) primeiro = campo; }
+  });
+  /* Não gritar erro de passo futuro enquanto a pessoa ainda está no atual. */
+  document.querySelectorAll("#form-curso [data-erro]").forEach(function(el){
+    const id = el.getAttribute("data-erro");
+    const dono = Object.keys(PASSO_CAMPOS).find(function(k){ return PASSO_CAMPOS[k].indexOf(id) >= 0; });
+    if(dono && Number(dono) > n) el.textContent = antes[id] || "";
+  });
+  if(!ok && primeiro) primeiro.focus();
+  return ok;
+}
+function salvarRascunho(){
+  if(estado.editandoId) return;
+  const ids = ["f-vendedor-nome","f-vendedor-email","f-whatsapp","f-titulo","f-descricao","f-preco","f-categoria","f-emoji","f-cor","f-capa-url","f-link","f-meio","f-taxa-gateway"];
+  const dados = {};
+  ids.forEach(function(id){ dados[id] = $(id).value; });
+  if(Object.values(dados).some(function(v){ return String(v||"").trim(); })){
+    gravarJSON("aprendiva_rascunho_curso", dados);
+    $("rascunho-aviso").hidden = false;
+  }
+}
+function restaurarRascunho(){
+  const dados = lerJSON("aprendiva_rascunho_curso", null);
+  if(!dados) return;
+  Object.keys(dados).forEach(function(id){ if($(id)) $(id).value = dados[id]; });
+  $("rascunho-aviso").hidden = false;
+}
+$("apagar-rascunho").addEventListener("click", function(){
+  try{ localStorage.removeItem("aprendiva_rascunho_curso"); }catch(e){}
+  $("form-curso").reset(); $("f-taxa-gateway").value = "1";
+  $("rascunho-aviso").hidden = true; irParaPasso(1); renderPrevia();
+  toast("Rascunho apagado deste aparelho.");
+});
+$("wizard-continuar").addEventListener("click", function(){
+  if(validarPasso(passoAtual)) irParaPasso(passoAtual+1);
+});
+$("wizard-voltar").addEventListener("click", function(){ irParaPasso(passoAtual-1); });
+document.querySelectorAll("[data-passo-ir]").forEach(function(b){
+  b.addEventListener("click", function(){
+    const destino = Number(b.getAttribute("data-passo-ir"));
+    if(destino < passoAtual) irParaPasso(destino);
+    else if(destino === passoAtual+1 && validarPasso(passoAtual)) irParaPasso(destino);
+    else if(destino > passoAtual) toast("Complete este passo para continuar — assim nada fica faltando.");
+  });
+});
+["f-vendedor-nome","f-vendedor-email","f-whatsapp","f-titulo","f-descricao","f-preco",
+ "f-categoria","f-emoji","f-cor","f-capa-url","f-link","f-meio","f-taxa-gateway"].forEach(function(id){
+  $(id).addEventListener("input", salvarRascunho);
+  $(id).addEventListener("change", salvarRascunho);
 });
 
 /* ---------------- início ---------------- */
@@ -2120,12 +2418,20 @@ document.addEventListener("keydown", function(ev){
     if(!$("f-vendedor-email").value) $("f-vendedor-email").value = estado.usuario.email || "";
   }
   atualizarChipUsuario();
+  restaurarRascunho();
+  irParaPasso(1);
   renderCatalogo();
   renderPrevia();
   renderPainel(); renderAluno(); renderDono();
   /* Tenta o Supabase; se as tabelas ainda não existirem, mostra o banner
      de demonstração local sem fingir venda real. */
   verificarSupabase();
+  window.addEventListener("hashchange", function(){
+    const alvo = String(location.hash||"").replace("#/","");
+    if(VIEWS.indexOf(alvo) >= 0) mostrarView(alvo);
+  });
+  const inicial = String(location.hash||"").replace("#/","");
+  if(VIEWS.indexOf(inicial) > 0) mostrarView(inicial);
 })();
 
 /* Exposto para testes automatizados (simulação DOM) e depuração. */
@@ -2142,7 +2448,8 @@ window.Aprendiva = {
   carregarPaineisRemotos: carregarPaineisRemotos,
   declararVendaLocal: declararVendaLocal,
   atualizarStatusVendaLocal: atualizarStatusVendaLocal,
-  elegivelComissao: elegivelComissao, comissaoDoVendedor: comissaoDoVendedor
+  elegivelComissao: elegivelComissao, comissaoDoVendedor: comissaoDoVendedor,
+  icone: icone, irParaPasso: irParaPasso, validarPasso: validarPasso
 };
 </script>
 </body>
