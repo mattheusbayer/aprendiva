@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprendiva — Aprenda com quem ensina de verdade</title>
+<meta name="description" content="Aprendiva: vitrine de cursos de tecnologia, robótica, programação e IA, feita por professor. Cadastro grátis para vender; comissão de lançamento de 8% só quando vender.">
+<style>
+:root{
+  --fundo:#05030F; --fundo2:#160A3D; --painel:#1A0D42; --borda:rgba(139,92,255,.35);
+  --texto:#FFFFFF; --suave:#A99FD6; --ciano:#00F6FF; --rosa:#FF2E88; --amarelo:#FFE600;
+  --verde:#39FF6A; --roxo:#8B5CFF; --laranja:#FF8A00; --escuro:#05030F;
+  --display:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --texto-fonte:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+  --raio:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--texto-fonte);font-size:17px;line-height:1.55;color:var(--texto);
+  overflow-wrap:break-word;
+  background:
+    radial-gradient(700px 420px at 15% -5%,rgba(139,92,255,.35),transparent 60%),
+    radial-gradient(600px 400px at 100% 10%,rgba(255,46,136,.20),transparent 60%),
+    radial-gradient(600px 500px at 0% 55%,rgba(0,246,255,.14),transparent 60%),
+    linear-gradient(180deg,var(--fundo2),#0A0524 420px,var(--fundo) 900px);
+  min-height:100vh}
+a{color:var(--ciano)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ciano);outline-offset:2px;border-radius:6px}
+.pular{position:absolute;left:-999px;top:0;background:var(--ciano);color:var(--escuro);padding:12px 18px;z-index:99;font-weight:700}
+.pular:focus{left:8px;top:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 64px}
+/* ---------- topo ---------- */
+header.topo{position:sticky;top:0;z-index:40;background:rgba(5,3,15,.88);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--borda)}
+.topo-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-family:var(--display);font-weight:900;font-size:1.55rem;color:var(--texto);text-decoration:none;letter-spacing:.2px;min-height:48px;display:inline-flex;align-items:center;gap:6px}
+.logo .viva{background:linear-gradient(90deg,var(--verde),var(--ciano),var(--rosa));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-size:.62rem;font-weight:600;color:var(--suave);letter-spacing:.08em;text-transform:uppercase}
+nav.principal{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav.principal button{min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid transparent;
+  background:transparent;color:var(--texto);font-weight:600}
+nav.principal button:hover{border-color:var(--ciano)}
+nav.principal button[aria-current="page"]{background:var(--painel);border-color:var(--borda);color:var(--ciano)}
+.usuario-chip{font-size:.85rem;color:var(--suave)}
+/* ---------- banner / avisos ---------- */
+.banner{margin:16px auto 0;max-width:1180px;padding:14px 18px;border-radius:12px;font-weight:600;
+  background:rgba(255,230,0,.12);border:1px solid rgba(255,230,0,.55);color:#FFF7B2}
+.banner[hidden]{display:none}
+.aviso{border:1px solid var(--borda);background:rgba(26,13,66,.65);border-radius:12px;padding:14px 16px;color:var(--suave)}
+.aviso strong{color:var(--texto)}
+/* ---------- hero ---------- */
+.hero{padding:52px 0 30px;text-align:center;position:relative}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(1.9rem,5.2vw,3.2rem);line-height:1.12;margin:0 0 12px}
+.hero h1 .grad{background:linear-gradient(90deg,var(--verde),var(--ciano),var(--rosa));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.slogan{font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--suave);margin:0 auto 8px;max-width:720px}
+.hero p.sub{color:var(--suave);max-width:680px;margin:0 auto 26px}
+.hero-acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+  padding:12px 22px;border-radius:12px;border:1px solid var(--borda);background:transparent;
+  color:var(--texto);font-weight:700;text-decoration:none;text-align:center}
+.btn:hover{border-color:var(--ciano)}
+.btn-primario{background:var(--ciano);color:var(--escuro);border-color:var(--ciano)}
+.btn-primario:hover{background:linear-gradient(90deg,var(--verde),var(--ciano),var(--rosa));color:var(--escuro)}
+.btn-whats{background:var(--verde);color:var(--escuro);border-color:var(--verde)}
+.btn-perigo{border-color:rgba(255,46,136,.7);color:#FF9CC4}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn-pequeno{min-height:48px;padding:10px 16px;font-size:.95rem}
+.selos-hero{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px;color:var(--suave);font-size:.92rem}
+.selos-hero span{border:1px solid var(--borda);border-radius:999px;padding:8px 14px;background:rgba(26,13,66,.55)}
+/* ---------- catálogo ---------- */
+section.bloco{margin-top:44px}
+section.bloco>h2{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3.4vw,2rem);margin:0 0 6px}
+section.bloco>.intro{color:var(--suave);margin:0 0 20px;max-width:760px}
+.busca-linha{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.busca-linha label{flex:1 1 280px}
+input[type="search"],input[type="text"],input[type="email"],input[type="password"],
+input[type="number"],input[type="url"],input[type="tel"],select,textarea{
+  width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--borda);
+  background:rgba(10,5,36,.85);color:var(--texto)}
+textarea{min-height:110px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#7E74B8}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid var(--borda);
+  background:rgba(26,13,66,.6);color:var(--texto);font-weight:600}
+.chip:hover{border-color:var(--ciano)}
+.chip[aria-pressed="true"]{background:var(--ciano);color:var(--escuro);border-color:var(--ciano)}
+.grade{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:640px){.grade{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.grade{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--painel);border:1px solid var(--borda);border-radius:var(--raio);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-4px);border-color:var(--ciano)}
+.capa{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;
+  font-size:4.2rem;background:#8B5CFF}
+.capa img{width:100%;height:100%;object-fit:cover;display:block}
+.capa .selo{position:absolute;top:10px;left:10px}
+.selo{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.72rem;letter-spacing:.08em;
+  text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(5,3,15,.85);color:var(--ciano);
+  border:1px solid var(--borda)}
+.selo.rosa{color:#FF9CC4}.selo.verde{color:var(--verde)}.selo.amarelo{color:var(--amarelo)}
+.card-corpo{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-cat{font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ciano)}
+.card h3{margin:0;font-size:1.18rem;line-height:1.3}
+.card .vendedor{color:var(--suave);font-size:.95rem;margin:0}
+.card .desc{color:var(--suave);font-size:.97rem;margin:0;display:-webkit-box;-webkit-line-clamp:3;
+  -webkit-box-orient:vertical;overflow:hidden}
+.card-rodape{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;flex-wrap:wrap}
+.preco{font-family:var(--mono);font-weight:800;font-size:1.3rem;color:var(--amarelo)}
+.preco.gratis{color:var(--verde)}
+.vazio{border:1px dashed var(--borda);border-radius:var(--raio);padding:34px 20px;text-align:center;color:var(--suave)}
+/* ---------- blocos de texto / painéis ---------- */
+.painel{background:rgba(26,13,66,.72);border:1px solid var(--borda);border-radius:var(--raio);padding:22px}
+.grade-2{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:900px){.grade-2{grid-template-columns:1fr 1fr}}
+.passos{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:800px){.passos{grid-template-columns:repeat(3,1fr)}}
+.passo{background:rgba(26,13,66,.72);border:1px solid var(--borda);border-radius:var(--raio);padding:20px}
+.passo .num{font-family:var(--mono);font-weight:800;color:var(--ciano);font-size:1.4rem}
+.passo h3{margin:8px 0 6px}.passo p{margin:0;color:var(--suave)}
+.totais{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:16px 0}
+.total{background:rgba(10,5,36,.8);border:1px solid var(--borda);border-radius:12px;padding:16px}
+.total .rotulo{color:var(--suave);font-size:.88rem;text-transform:uppercase;letter-spacing:.06em}
+.total .valor{font-family:var(--mono);font-weight:800;font-size:1.45rem;color:var(--amarelo)}
+.lista{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.item{background:rgba(10,5,36,.8);border:1px solid var(--borda);border-radius:12px;padding:16px}
+.item h4{margin:0 0 4px;font-size:1.05rem}
+.item p{margin:2px 0;color:var(--suave);font-size:.96rem}
+.item .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.conta{font-family:var(--mono);font-size:.98rem;background:rgba(5,3,15,.65);border:1px solid var(--borda);
+  border-radius:12px;padding:16px;overflow-x:auto}
+.conta table{width:100%;border-collapse:collapse;min-width:240px}
+.conta td{padding:6px 4px}
+.conta td:last-child{text-align:right;white-space:nowrap}
+.conta tr.liquido td{border-top:1px solid var(--borda);font-weight:800;color:var(--verde);font-size:1.12rem}
+.conta tr.comparativo td{color:var(--suave);font-size:.9rem}
+/* ---------- formulários ---------- */
+form .campo{margin-bottom:16px}
+form label{display:block;font-weight:700;margin-bottom:6px}
+form .ajuda{color:var(--suave);font-size:.9rem;margin-top:4px}
+form .erro{color:#FF9CC4;font-weight:600;font-size:.94rem;margin-top:4px;min-height:1.2em}
+.dupla{display:grid;grid-template-columns:1fr;gap:0 16px}
+@media(min-width:700px){.dupla{grid-template-columns:1fr 1fr}}
+.aceite{display:flex;gap:12px;align-items:flex-start;background:rgba(10,5,36,.8);
+  border:1px solid var(--borda);border-radius:12px;padding:16px;margin:18px 0}
+.aceite input{width:26px;height:26px;flex:0 0 auto;margin-top:2px;accent-color:var(--ciano)}
+.aceite label{font-weight:500;margin:0}
+input[type="color"]{width:100%;height:48px;padding:4px;border-radius:12px;border:1px solid var(--borda);background:rgba(10,5,36,.85)}
+fieldset{border:1px solid var(--borda);border-radius:var(--raio);padding:18px;margin:0 0 20px}
+legend{font-family:var(--display);font-weight:800;padding:0 8px}
+/* ---------- modal ---------- */
+.modal-fundo{position:fixed;inset:0;background:rgba(3,1,10,.82);z-index:60;display:flex;
+  align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 12px}
+.modal-fundo[hidden]{display:none}
+.modal{background:#14093A;border:1px solid var(--borda);border-radius:20px;max-width:760px;width:100%;
+  padding:0 0 24px;overflow:hidden}
+.modal .capa{font-size:5.5rem}
+.modal-corpo{padding:20px 22px 0}
+.modal h2{margin:6px 0 8px;font-family:var(--display);font-size:clamp(1.4rem,4vw,2rem);line-height:1.2}
+.fechar{position:sticky;top:0;float:right;margin:12px;z-index:2;min-width:48px;min-height:48px;
+  border-radius:12px;border:1px solid var(--borda);background:rgba(5,3,15,.9);color:var(--texto);font-size:1.2rem}
+/* ---------- toast / rodapé ---------- */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:80;max-width:min(92vw,560px);
+  background:#14093A;border:1px solid var(--ciano);color:var(--texto);border-radius:14px;
+  padding:16px 20px;font-weight:600;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.toast[hidden]{display:none}
+footer{border-top:1px solid var(--borda);margin-top:64px;padding:30px 0 10px;color:var(--suave)}
+footer .links{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+footer .links button,footer .links a{min-height:48px;display:inline-flex;align-items:center;padding:10px 16px;
+  border-radius:12px;border:1px solid var(--borda);background:transparent;color:var(--texto);
+  font-weight:600;text-decoration:none}
+.termos h3{font-family:var(--display);margin:26px 0 8px}
+.termos p,.termos li{color:#D8D2F5}
+[hidden]{display:none !important}
+/* QA supervisor: palavra longa sem espacos nao pode estourar a tela */
+.card h3,.card .desc,.item h4,.item p,.modal h2,.termos p,.termos li{overflow-wrap:anywhere}
+.grade>*,.grade-2>*,.passos>*,.totais>*,.busca-linha label{min-width:0}
+/* QA supervisor: no celular o menu tem 7 botoes; fixo no topo comeria a tela */
+@media(max-width:639px){header.topo{position:static}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<a class="pular" href="#catalogo-titulo">Pular para o catálogo</a>
+
+<header class="topo">
+  <div class="topo-in">
+    <a class="logo" href="#" id="logo-home" aria-label="Aprendiva — início">▶ Aprendi<span class="viva">viva</span>
+      <small>por Matheus Bayer</small></a>
+    <nav class="principal" aria-label="Navegação principal">
+      <button type="button" data-view="home" aria-current="page">Catálogo</button>
+      <button type="button" data-view="vender">Quero vender</button>
+      <button type="button" data-view="painel">Painel do vendedor</button>
+      <button type="button" data-view="aluno">Área do aluno</button>
+      <button type="button" data-view="dono">Painel do dono</button>
+      <button type="button" data-view="termos">Termos e privacidade</button>
+      <button type="button" data-view="login" id="nav-login">Entrar</button>
+    </nav>
+    <span class="usuario-chip" id="usuario-chip" aria-live="polite"></span>
+  </div>
+</header>
+
+<div class="banner" id="banner-demo" role="status" hidden>
+  ⚠️ Modo demonstração local — tabelas ainda não ativadas no Supabase. Os cursos de exemplo e tudo o que você
+  cadastrar/comprar aqui ficam salvos <strong>só neste navegador</strong>; nenhuma venda real é registrada.
+</div>
+
+<main class="wrap">
+
+  <!-- ================= HOME / CATÁLOGO ================= -->
+  <div id="view-home">
+    <div class="hero">
+      <h1>Cursos de tecnologia de <span class="grad">quem ensina de verdade</span></h1>
+      <p class="slogan">Aprendiva — aprenda com quem ensina de verdade.</p>
+      <p class="sub">Robótica, programação, IA e material pronto para professor, direto de quem ensina.
+        A vitrine de cursos de quem ensina tecnologia — feita por professor, para professor e aluno.</p>
+      <div class="hero-acoes">
+        <a class="btn btn-primario" href="#catalogo-titulo">Ver cursos</a>
+        <button class="btn" type="button" data-ir="vender">Quero vender meu curso</button>
+      </div>
+      <div class="selos-hero" aria-label="Como funciona">
+        <span>🆓 Cadastro grátis para vender</span>
+        <span>💸 Comissão de lançamento: <strong id="selo-comissao">8%</strong> só quando vender</span>
+        <span>🚫 Sem mensalidade e sem taxa fixa por venda</span>
+        <span>↩️ Reembolso em até 7 dias</span>
+      </div>
+    </div>
+
+    <section class="bloco" aria-labelledby="catalogo-titulo">
+      <h2 id="catalogo-titulo">Catálogo</h2>
+      <p class="intro">Busque pelo nome ou filtre por categoria. O pagamento vai direto para o vendedor
+        (link de pagamento ou WhatsApp dele) — a Aprendiva não segura o seu dinheiro.</p>
+      <div class="busca-linha">
+        <label for="busca" class="sr-busca">Buscar curso
+          <input type="search" id="busca" placeholder="Buscar: robótica, Python, IA, colorir…" autocomplete="off">
+        </label>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+      <p id="catalogo-contagem" aria-live="polite" style="color:var(--suave)"></p>
+      <div class="grade" id="catalogo"></div>
+      <div class="vazio" id="catalogo-vazio" hidden>
+        <p><strong>Nenhum curso encontrado</strong> com essa busca/categoria.</p>
+        <button class="btn" type="button" id="limpar-filtros">Limpar busca e filtros</button>
+      </div>
+    </section>
+
+    <section class="bloco" aria-labelledby="como-titulo">
+      <h2 id="como-titulo">Como funciona</h2>
+      <p class="intro">Simples e honesto, sem letra miúda escondida.</p>
+      <div class="passos">
+        <div class="passo"><span class="num">1</span><h3>Você escolhe o curso</h3>
+          <p>Veja preço, descrição e quem vende antes de clicar. Sem avaliação inventada: só entra
+             avaliação de aluno real.</p></div>
+        <div class="passo"><span class="num">2</span><h3>Paga direto ao vendedor</h3>
+          <p>O botão de compra registra seu interesse e abre o link de pagamento ou o WhatsApp do
+             vendedor. A plataforma não segura dinheiro nesta fase.</p></div>
+        <div class="passo"><span class="num">3</span><h3>O vendedor entrega e apoia</h3>
+          <p>Acesso, suporte e reembolso em até 7 dias são do vendedor, nas condições anunciadas
+             na página do curso.</p></div>
+      </div>
+    </section>
+
+    <section class="bloco" aria-labelledby="vender-cta-titulo">
+      <div class="painel">
+        <h2 id="vender-cta-titulo" style="margin-top:0">Tem um curso? Coloque na vitrine</h2>
+        <p style="color:var(--suave)">Cadastre grátis e pague só quando vender: <strong style="color:var(--texto)">8% de comissão
+          de lançamento</strong> (o percentual vigente na sua entrada fica registrado no seu perfil e travado
+          por 12 meses), sem mensalidade e sem taxa fixa
+          por venda. A taxa do gateway do seu link de pagamento é à parte — você vê exatamente quanto
+          sobra na calculadora antes de cadastrar. Não prometemos vendas: o resultado depende do seu
+          curso, do preço e da sua divulgação.</p>
+        <button class="btn btn-primario" type="button" data-ir="vender">Cadastrar meu curso →</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= VENDER ================= -->
+  <div id="view-vender" hidden>
+    <section class="bloco" aria-labelledby="vender-titulo">
+      <h2 id="vender-titulo">Coloque seu curso na vitrine</h2>
+      <p class="intro">Cadastro grátis, <strong>8% de comissão só quando vender</strong> (lançamento; o percentual
+        vigente na sua entrada fica registrado no seu perfil e travado por 12 meses), sem mensalidade.
+        Preencha, veja a prévia e a conta inteira, e envie — o curso entra como
+        <strong>pendente de aprovação</strong>: fica <strong>fora do catálogo público</strong> (visível só no seu
+        painel e na fila do dono) e só aparece para compra após a revisão.</p>
+
+      <div class="grade-2">
+        <form id="form-curso" novalidate>
+          <fieldset>
+            <legend>👤 Você, vendedor</legend>
+            <div class="campo"><label for="f-vendedor-nome">Seu nome (como aparece no curso) *</label>
+              <input type="text" id="f-vendedor-nome" maxlength="120" autocomplete="name" placeholder="Ex.: Prof. Maria Silva">
+              <p class="erro" data-erro="f-vendedor-nome"></p></div>
+            <div class="dupla">
+              <div class="campo"><label for="f-vendedor-email">Seu e-mail *</label>
+                <input type="email" id="f-vendedor-email" maxlength="254" autocomplete="email" placeholder="voce@exemplo.com">
+                <p class="erro" data-erro="f-vendedor-email"></p></div>
+              <div class="campo"><label for="f-whatsapp">WhatsApp de contato/vendas</label>
+                <input type="tel" id="f-whatsapp" autocomplete="tel" placeholder="(43) 99999-9999">
+                <p class="ajuda">Com DDD. É para onde o aluno fala com você.</p>
+                <p class="erro" data-erro="f-whatsapp"></p></div>
+            </div>
+            <p class="ajuda">🔒 <strong>Privacidade:</strong> usamos seu nome, e-mail e WhatsApp para criar/identificar
+              sua conta de vendedor, exibir seu nome e contato no curso aprovado e falar com você sobre
+              moderação e comissão. Não vendemos seus dados. Para acessar, corrigir ou excluir seus dados,
+              fale com o responsável, Matheus Bayer: WhatsApp (43) 99824-5660 ou
+              matheusbayer04@gmail.com. Detalhes na aba
+              <button type="button" data-ir="termos" style="background:none;border:0;color:var(--ciano);cursor:pointer;font:inherit;padding:0;text-decoration:underline">Termos e privacidade</button>.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>🎓 Seu curso</legend>
+            <div class="campo"><label for="f-titulo">Título do curso *</label>
+              <input type="text" id="f-titulo" maxlength="120" placeholder="Ex.: Arduino do Zero para Professores">
+              <p class="erro" data-erro="f-titulo"></p></div>
+            <div class="campo"><label for="f-descricao">Descrição *</label>
+              <textarea id="f-descricao" maxlength="2000" placeholder="O que o aluno aprende, formato (vídeo/PDF/ao vivo), para quem é, como recebe o acesso…"></textarea>
+              <p class="ajuda">Mínimo de 10 caracteres. Seja claro sobre entrega e suporte — são seus.</p>
+              <p class="erro" data-erro="f-descricao"></p></div>
+            <div class="dupla">
+              <div class="campo"><label for="f-preco">Preço (R$) *</label>
+                <input type="number" id="f-preco" min="0" max="10000" step="0.01" inputmode="decimal" placeholder="47,00">
+                <p class="ajuda">Use 0 para curso grátis. Teto do MVP: R$ 10.000.</p>
+                <p class="erro" data-erro="f-preco"></p></div>
+              <div class="campo"><label for="f-categoria">Categoria *</label>
+                <select id="f-categoria">
+                  <option>Robótica</option><option>Programação</option><option>IA</option>
+                  <option>Para professores</option><option>Criatividade</option>
+                  <option>Negócios</option><option>Outros</option>
+                </select></div>
+            </div>
+            <div class="dupla">
+              <div class="campo"><label for="f-emoji">Emoji da capa</label>
+                <select id="f-emoji">
+                  <option>🎓</option><option>🤖</option><option>💻</option><option>🧠</option>
+                  <option>📚</option><option>🎨</option><option>📈</option><option>🔐</option>
+                  <option>🚀</option><option>🛠️</option><option>💰</option><option>🐻</option>
+                </select></div>
+              <div class="campo"><label for="f-cor">Cor da capa</label>
+                <input type="color" id="f-cor" value="#8B5CFF"></div>
+            </div>
+            <div class="campo"><label for="f-capa-url">URL da imagem de capa (opcional, https)</label>
+              <input type="url" id="f-capa-url" maxlength="500" placeholder="https://…/capa.jpg">
+              <p class="ajuda">Se preencher, a imagem substitui o gradiente + emoji. Só links https.</p>
+              <p class="erro" data-erro="f-capa-url"></p></div>
+            <div class="campo"><label for="f-link">Seu link de pagamento (https)</label>
+              <input type="url" id="f-link" maxlength="500" placeholder="https://… (Mercado Pago, seu checkout)">
+              <p class="ajuda">O aluno paga <strong>direto para você</strong> nesse link. Sem link, a compra vai
+                para o seu WhatsApp. Pelo menos um dos dois é obrigatório.
+                ⚠️ <strong>Taxa dobrada:</strong> se o link for de outra plataforma que já cobra percentual/fixo
+                por venda (ex.: Hotmart), você paga aquela taxa <strong>mais</strong> os 8% da Aprendiva.
+                Confira antes de colar o link.</p>
+              <p class="erro" data-erro="f-link"></p></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>🧮 Quanto sobra para você</legend>
+            <div class="dupla">
+              <div class="campo"><label for="f-meio">Meio de pagamento (simulação)</label>
+                <select id="f-meio">
+                  <option value="1">Pix — taxa simulada de 1%</option>
+                  <option value="4.99">Cartão à vista — taxa simulada de 4,99%</option>
+                  <option value="9.99">Cartão parcelado — taxa simulada de 9,99%</option>
+                  <option value="0">Sem taxa de gateway (Pix direto etc.)</option>
+                </select></div>
+              <div class="campo"><label for="f-taxa-gateway">Taxa do gateway (%) — editável</label>
+                <input type="number" id="f-taxa-gateway" min="0" max="50" step="0.01" inputmode="decimal" value="1">
+                <p class="ajuda">Simulação: ajuste para a taxa real do seu link/checkout.</p>
+                <p class="erro" data-erro="f-taxa-gateway"></p></div>
+            </div>
+            <div class="conta" id="calculadora" aria-live="polite"></div>
+            <p class="ajuda" style="color:var(--suave)">Simulação: as taxas de gateway pré-preenchidas
+              (Pix 1%, cartão à vista 4,99%, parcelado 9,99%) são <strong>exemplos editáveis</strong> — troque pela
+              taxa real do seu link/checkout. O valor final depende do meio de pagamento escolhido pelo aluno
+              e de eventuais reembolsos. Impostos, entrega e suporte são por sua conta. A Aprendiva não
+              garante vendas.</p>
+            <p class="ajuda" style="color:var(--suave)"><strong>Comparativo honesto:</strong> a referência
+              9,9% + R$ 2,49 é a taxa da Hotmart para vendas em reais acima de R$ 10, segundo a central de
+              ajuda oficial dela conferida em 26/12/2026 (pode mudar; confira na fonte). No Pix a Aprendiva
+              tende a sair mais barata, mas <strong>no cartão pode perder</strong>: num curso de R$ 97,00 no cartão
+              à vista simulado, o custo aqui é R$ 12,60 contra R$ 12,09 da referência; no parcelado simulado,
+              R$ 47,00 custa R$ 8,46 aqui contra R$ 7,14 lá. E os serviços <strong>não são idênticos</strong> nesta
+              fase: a referência inclui o checkout/estrutura daquela plataforma, enquanto a Aprendiva é uma
+              vitrine — pagamento, entrega, suporte e reembolso são do vendedor, sem checkout próprio nem
+              área de membros por enquanto.</p>
+          </fieldset>
+
+          <div class="aceite">
+            <input type="checkbox" id="f-aceite">
+            <label for="f-aceite">Li e aceito os Termos do Vendedor (na aba “Termos” acima):
+              comissão de <strong>8%</strong> sobre cada venda originada na plataforma (percentual registrado no
+              meu perfil e travado por 12 meses a partir da minha entrada; depois disso vale o percentual
+              vigente, com aviso de 30 dias, só para vendas novas), mais a taxa do gateway do meu link;
+              nesta fase o pagamento do aluno vem direto para mim e a comissão só é cobrada por Pix no
+              fechamento mensal, <strong>depois da liquidação da venda e dos 7 dias de arrependimento</strong>;
+              sou responsável pelo conteúdo, entrega, suporte, reembolso e impostos do meu curso; a
+              Aprendiva não promete vendas; e concordo com o uso dos meus dados conforme o aviso de
+              privacidade acima e a aba Termos e privacidade. *</label>
+          </div>
+          <p class="erro" data-erro="f-aceite"></p>
+          <p class="erro" id="form-curso-erro" role="alert"></p>
+          <button class="btn btn-primario" type="submit" id="btn-salvar-curso" style="width:100%">Cadastrar curso →</button>
+          <button class="btn" type="button" id="btn-cancelar-edicao" hidden style="width:100%;margin-top:10px">Cancelar edição</button>
+        </form>
+
+        <div>
+          <h3 style="font-family:var(--display);margin-top:0">👀 Prévia ao vivo</h3>
+          <p style="color:var(--suave)">É assim que seu curso aparece no catálogo <strong>depois de aprovado</strong>
+            (enquanto estiver pendente, ele fica fora do catálogo público):</p>
+          <div id="previa"></div>
+          <div class="aviso" style="margin-top:18px">
+            <strong>Como a comissão é cobrada nesta fase:</strong> o aluno paga direto no seu link/WhatsApp;
+            a Aprendiva registra o interesse e a venda que você declarar; a comissão de 8% só entra no
+            <strong>fechamento mensal</strong> depois que a venda estiver liquidada <strong>e</strong> passarem os
+            7 dias de arrependimento (relatório no dia 1º só com vendas já elegíveis, pagamento via Pix
+            até o dia 7; venda do fim do mês entra no fechamento seguinte).
+            O split automático no gateway ainda <strong>não está ligado</strong> — quando estiver, a divisão
+            passa a ser automática. Reembolso em até 7 dias estorna a comissão proporcionalmente.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= PAINEL DO VENDEDOR ================= -->
+  <div id="view-painel" hidden>
+    <section class="bloco" aria-labelledby="painel-titulo">
+      <h2 id="painel-titulo">Painel do vendedor</h2>
+      <p class="intro" id="painel-intro">Aqui você acompanha seus cursos, os interesses/pedidos e as vendas
+        declaradas, linha a linha. Interesse/pedido <strong>não é venda</strong> e não gera comissão: comissão
+        só existe sobre venda declarada e confirmada, após a liquidação e os 7 dias de arrependimento.</p>
+      <div class="totais" id="painel-totais"></div>
+      <h3 style="font-family:var(--display)">Meus cursos</h3>
+      <div class="lista" id="painel-cursos"></div>
+      <h3 style="font-family:var(--display);margin-top:34px">Interesses/pedidos nos meus cursos (não é venda)</h3>
+      <div class="lista" id="painel-interesses"></div>
+      <div id="painel-declarar-wrap" hidden>
+        <h3 style="font-family:var(--display);margin-top:34px">Declarar venda (Supabase)</h3>
+        <form id="form-declarar-venda" class="painel" novalidate>
+          <p style="color:var(--suave)">Vendeu de verdade pelo seu link/WhatsApp? Declare aqui: a venda nasce
+            como <strong>registrada</strong> (aguardando conferência do dono) e a comissão só é cobrada depois
+            da liquidação + 7 dias de arrependimento. O preço é o do curso — o servidor confere.
+            🔒 Os dados do comprador são usados só para registrar a venda/comissão e contato sobre ela.</p>
+          <input type="hidden" id="dv-pedido" value="">
+          <div class="campo"><label for="dv-curso">Curso vendido *</label>
+            <select id="dv-curso"></select><p class="erro" data-erro="dv-curso"></p></div>
+          <div class="dupla">
+            <div class="campo"><label for="dv-nome">Nome do comprador *</label>
+              <input type="text" id="dv-nome" maxlength="120" placeholder="Nome de quem comprou">
+              <p class="erro" data-erro="dv-nome"></p></div>
+            <div class="campo"><label for="dv-email">E-mail do comprador *</label>
+              <input type="email" id="dv-email" maxlength="254" placeholder="comprador@exemplo.com">
+              <p class="erro" data-erro="dv-email"></p></div>
+          </div>
+          <div class="dupla">
+            <div class="campo"><label for="dv-whatsapp">WhatsApp do comprador (opcional)</label>
+              <input type="tel" id="dv-whatsapp" placeholder="(43) 99999-9999">
+              <p class="erro" data-erro="dv-whatsapp"></p></div>
+            <div class="campo"><label for="dv-taxa">Taxa do gateway paga (R$, opcional)</label>
+              <input type="number" id="dv-taxa" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
+              <p class="ajuda">Valor em reais que seu gateway descontou (máx. 30% do preço).</p>
+              <p class="erro" data-erro="dv-taxa"></p></div>
+          </div>
+          <p class="erro" id="dv-erro" role="alert"></p>
+          <button class="btn btn-primario" type="submit" style="width:100%">Declarar venda →</button>
+        </form>
+      </div>
+      <h3 style="font-family:var(--display);margin-top:34px">Minhas vendas declaradas/confirmadas e comissão</h3>
+      <div class="lista" id="painel-vendas"></div>
+    </section>
+  </div>
+
+  <!-- ================= ÁREA DO ALUNO ================= -->
+  <div id="view-aluno" hidden>
+    <section class="bloco" aria-labelledby="aluno-titulo">
+      <h2 id="aluno-titulo">Área do aluno</h2>
+      <p class="intro">Seus interesses/pedidos registrados neste navegador. O acesso ao conteúdo é liberado
+        pelo vendedor após a compra — qualquer dúvida, fale direto com ele pelo botão de contato.
+        Isto ainda não é uma área de membros com aulas dentro da plataforma.</p>
+      <div class="lista" id="aluno-pedidos"></div>
+    </section>
+  </div>
+
+  <!-- ================= PAINEL DO DONO ================= -->
+  <div id="view-dono" hidden>
+    <section class="bloco" aria-labelledby="dono-titulo">
+      <h2 id="dono-titulo">Painel do dono <span class="selo amarelo" id="dono-selo">demo local</span></h2>
+      <p class="intro" id="dono-intro">Demonstração local: mostra só os dados salvos <strong>neste navegador</strong>.
+        Interesse/pedido <strong>não é venda</strong> e não entra em “comissão a receber” — comissão a receber
+        só vem de venda declarada e confirmada, após a liquidação e os 7 dias de arrependimento.
+        Logado como admin com as tabelas ativas, este painel lê o Supabase de verdade.</p>
+      <div class="totais" id="dono-totais"></div>
+      <h3 style="font-family:var(--display)">Cursos pendentes de aprovação (fora do catálogo)</h3>
+      <div class="lista" id="dono-pendentes"></div>
+      <h3 style="font-family:var(--display);margin-top:34px">Vendas declaradas/confirmadas e comissão</h3>
+      <div class="lista" id="dono-vendas"></div>
+      <h3 style="font-family:var(--display);margin-top:34px">Interesses/pedidos — não é venda, sem comissão a receber</h3>
+      <div class="lista" id="dono-pedidos"></div>
+    </section>
+  </div>
+
+  <!-- ================= LOGIN ================= -->
+  <div id="view-login" hidden>
+    <section class="bloco" aria-labelledby="login-titulo">
+      <h2 id="login-titulo">Entrar / criar conta</h2>
+      <p class="intro">Conta com e-mail e senha via Supabase Auth (a senha nunca fica guardada nesta página).
+        Se o Auth/tabelas ainda não estiverem ativados, use o <strong>modo demonstração local</strong> —
+        sem senha, só para testar o cadastro de curso e os painéis neste navegador.</p>
+      <div class="grade-2">
+        <form id="form-login" class="painel" novalidate>
+          <h3 style="margin-top:0;font-family:var(--display)">Conta de verdade (Supabase Auth)</h3>
+          <div class="campo"><label for="l-nome">Nome (só ao criar conta)</label>
+            <input type="text" id="l-nome" maxlength="120" autocomplete="name" placeholder="Seu nome"></div>
+          <div class="campo"><label for="l-email">E-mail *</label>
+            <input type="email" id="l-email" maxlength="254" autocomplete="email" placeholder="voce@exemplo.com">
+            <p class="erro" data-erro="l-email"></p></div>
+          <div class="campo"><label for="l-senha">Senha *</label>
+            <input type="password" id="l-senha" autocomplete="current-password" placeholder="Mínimo de 6 caracteres">
+            <p class="erro" data-erro="l-senha"></p></div>
+          <div class="campo"><label for="l-tipo">Quero usar como</label>
+            <select id="l-tipo"><option value="aluno">Aluno</option><option value="vendedor">Vendedor (professor)</option></select></div>
+          <p class="ajuda" style="color:var(--suave)">🔒 <strong>Privacidade:</strong> nome, e-mail e tipo de conta
+            são usados para criar seu acesso, identificar seus cursos/pedidos e falar com você sobre a
+            plataforma. A senha fica só no Supabase Auth, nunca nesta página. Não vendemos seus dados.
+            Acesso, correção ou exclusão: Matheus Bayer, WhatsApp (43) 99824-5660 ou
+            matheusbayer04@gmail.com. Detalhes na aba Termos e privacidade.</p>
+          <div class="aceite">
+            <input type="checkbox" id="l-consentimento">
+            <label for="l-consentimento">Ao <strong>criar conta</strong>, concordo com os Termos e com o uso dos
+              meus dados conforme o aviso de privacidade acima. *</label>
+          </div>
+          <p class="erro" data-erro="l-consentimento"></p>
+          <p class="erro" id="login-erro" role="alert"></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primario" type="submit" id="btn-entrar">Entrar</button>
+            <button class="btn" type="button" id="btn-criar-conta">Criar conta</button>
+            <button class="btn btn-perigo" type="button" id="btn-sair" hidden>Sair</button>
+          </div>
+          <p class="ajuda" style="color:var(--suave)">Ao criar conta, pode chegar um e-mail de confirmação do
+            Supabase. O envio gratuito tem limite baixo por hora; se não chegar, tente o modo demo e avise
+            o suporte.</p>
+        </form>
+
+        <form id="form-demo" class="painel" novalidate>
+          <h3 style="margin-top:0;font-family:var(--display)">Modo demonstração local (sem senha)</h3>
+          <p style="color:var(--suave)">Para testar agora: informe nome e e-mail. Fica salvo só neste
+            navegador, sem senha, e não cria conta de verdade nem registra venda real.
+            🔒 No modo demo seus dados não saem deste navegador; apagar os dados do site no navegador
+            apaga tudo.</p>
+          <div class="campo"><label for="d-nome">Nome *</label>
+            <input type="text" id="d-nome" maxlength="120" placeholder="Seu nome">
+            <p class="erro" data-erro="d-nome"></p></div>
+          <div class="campo"><label for="d-email">E-mail *</label>
+            <input type="email" id="d-email" maxlength="254" placeholder="voce@exemplo.com">
+            <p class="erro" data-erro="d-email"></p></div>
+          <button class="btn btn-primario" type="submit" style="width:100%">Entrar em modo demo</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= TERMOS ================= -->
+  <div id="view-termos" hidden>
+    <section class="bloco termos" aria-labelledby="termos-titulo">
+      <h2 id="termos-titulo">Termos, privacidade, reembolso e suporte</h2>
+      <p class="intro">Resumo em linguagem simples. Antes de valer para cobrança de terceiros, estes termos
+        devem ser revisados por advogado e contador.</p>
+      <div class="painel">
+        <h3 style="margin-top:0">1. Termos de uso (aluno)</h3>
+        <p>A Aprendiva é uma <strong>vitrine</strong>: apresenta cursos de professores/vendedores independentes.
+          Quem vende, entrega o acesso, dá suporte, emite o documento da venda e faz o reembolso é o
+          <strong>vendedor</strong> de cada curso, nas condições anunciadas na página dele.</p>
+        <ul>
+          <li>Nesta fase, o pagamento vai <strong>direto ao vendedor</strong> (link de pagamento ou WhatsApp dele).
+            A plataforma não segura o seu dinheiro e o split automático ainda não está ligado.</li>
+          <li>Preço, forma de pagamento, prazo de acesso e conteúdo são os anunciados pelo vendedor.
+            Confira antes de pagar e guarde o comprovante.</li>
+          <li>Não garantimos resultado de aprendizagem. Curso com conteúdo ilegal, golpe ou material de
+            terceiros sem direito é removido do catálogo.</li>
+          <li>Coletamos só o mínimo para registrar seu interesse (nome, e-mail e WhatsApp, se informar) e
+            compartilhar com o vendedor do curso que você escolheu, com o seu consentimento no formulário
+            de compra. Não coletamos dado de cartão. Detalhes na seção 5 (Privacidade/LGPD).</li>
+        </ul>
+
+        <h3>2. Termos do vendedor</h3>
+        <ul>
+          <li><strong>Comissão de lançamento: 8%</strong> sobre o preço bruto de cada venda originada na
+            plataforma. O percentual vigente na sua entrada fica <strong>registrado no seu perfil e travado
+            por 12 meses</strong> a partir do cadastro (a venda guarda o percentual aplicado). Sem mensalidade
+            e sem taxa fixa por venda. Depois dos 12 meses vale o percentual vigente então, com aviso de
+            30 dias, só para vendas novas — nunca retroativo.</li>
+          <li><strong>Taxa do gateway à parte:</strong> a taxa do seu link/checkout (Pix, cartão etc.) é
+            descontada pelo seu provedor de pagamento e aparece na calculadora e no extrato. Se o seu link
+            for de outra plataforma que já cobra por venda, aquela taxa soma com a comissão da Aprendiva
+            (taxa dobrada) — confira antes de cadastrar o link.</li>
+          <li><strong>Interesse não é venda:</strong> pedido/clique registrado na plataforma não prova pagamento
+            e não gera comissão. Comissão só existe sobre <strong>venda declarada e confirmada</strong>.</li>
+          <li><strong>Cobrança nesta fase:</strong> como o pagamento do aluno vai direto para você, você declara
+            a venda no painel e a comissão só é cobrada por <strong>Pix no fechamento mensal depois da
+            liquidação da venda e de passados os 7 dias de arrependimento</strong> — nunca antes disso.
+            O relatório do dia 1º inclui só vendas já elegíveis (liquidadas e com o prazo vencido) e o
+            pagamento vence até o dia 7; venda do fim do mês entra no fechamento seguinte. Atraso suspende
+            o curso da vitrine até regularizar. Quando o split automático for ligado, a divisão passa a ser
+            feita pelo gateway, com regra de liberação/estorno que respeite o mesmo prazo.</li>
+          <li><strong>Reembolso e contestação:</strong> reembolso aprovado em até 7 dias devolve o valor ao aluno
+            e <strong>estorna a comissão proporcionalmente</strong> — a plataforma não fica com comissão de venda
+            desfeita. Contestação de cartão (chargeback) também estorna a comissão, e o valor contestado é
+            do vendedor.</li>
+          <li><strong>Sua responsabilidade:</strong> conteúdo, qualidade, direitos autorais do material, preço
+            anunciado, entrega do acesso, suporte ao aluno, documento da venda e impostos da sua venda.</li>
+          <li><strong>Responsabilidade da plataforma:</strong> manter a vitrine no ar, exibir preço e taxas com
+            transparência, apurar a comissão corretamente e remover curso com golpe, conteúdo ilegal ou
+            material de terceiros sem direito.</li>
+          <li><strong>Sem garantia de vendas:</strong> a Aprendiva oferece vitrine e divulgação dentro da
+            plataforma. Não garantimos vendas, alunos ou renda — o resultado depende do seu curso, do preço
+            e da sua divulgação.</li>
+          <li>Curso novo entra como <strong>pendente</strong>, fica fora do catálogo público (visível só no seu
+            painel e na fila do dono) e só vai ao ar após revisão. Editar conteúdo de curso aprovado volta
+            para revisão e sai do catálogo até ser aprovado de novo.</li>
+        </ul>
+
+        <h3>3. Política de reembolso</h3>
+        <p>Compra online pode ser desfeita em até <strong>7 dias</strong> da compra (direito de arrependimento),
+          sem precisar justificar. Peça direto ao vendedor pelo WhatsApp/e-mail dele, pelo mesmo meio da
+          compra, e guarde o comprovante. O vendedor devolve o valor pago e a comissão da plataforma é
+          estornada proporcionalmente. Se o vendedor não responder, fale com o suporte da Aprendiva.</p>
+
+        <h3>4. Privacidade (LGPD) — resumo</h3>
+        <p><strong>Responsável pelos dados (controlador):</strong> Matheus Bayer, Ibaiti-PR. Contato do titular:
+          WhatsApp <a href="https://wa.me/5543998245660?text=Ol%C3%A1!%20Quero%20falar%20sobre%20meus%20dados%20na%20Aprendiva." target="_blank" rel="noopener"><strong>(43) 99824-5660</strong></a>
+          ou e-mail <strong>matheusbayer04@gmail.com</strong>.</p>
+        <ul>
+          <li><strong>Quais dados e para quê:</strong> conta (nome, e-mail, tipo aluno/vendedor) para acesso e
+            identificação; dados do curso e contato do vendedor para exibir a vitrine e apurar comissão;
+            pedido/interesse (nome, e-mail e WhatsApp, se informar) para registrar o interesse e o vendedor
+            do curso escolhido liberar o acesso e dar suporte; venda declarada (comprador, preço, comissão)
+            para o fechamento e obrigações fiscais/contábeis. Não coletamos dado de cartão — pagamento é
+            externo, direto com o vendedor.</li>
+          <li><strong>Com quem compartilhamos:</strong> com o vendedor do curso que você escolheu (só os dados
+            daquele pedido, com seu consentimento no formulário) e com os provedores que operam a
+            plataforma (ex.: Supabase, para banco de dados e login). Não vendemos dados pessoais.</li>
+          <li><strong>Por quanto tempo:</strong> enquanto a conta/curso estiver ativo e pelo prazo necessário
+            para comissão, reembolso e obrigações legais; depois, exclusão ou anonimização. No modo
+            demonstração local, os dados ficam só no seu navegador e você apaga limpando os dados do site.</li>
+          <li><strong>Seus direitos:</strong> acessar, corrigir, pedir a exclusão ou a portabilidade dos seus
+            dados e revogar consentimento, pelo WhatsApp/e-mail acima. Pedido de exclusão de venda já
+            fechada pode virar anonimização, para manter o registro fiscal da comissão.</li>
+          <li><strong>Armazenamento local:</strong> usamos o armazenamento do navegador só para o funcionamento
+            (sessão, demonstração local e seus interesses neste aparelho), sem rastreador de publicidade.</li>
+        </ul>
+
+        <h3>5. Suporte</h3>
+        <p>Suporte da Aprendiva (Matheus Bayer, Ibaiti-PR): WhatsApp
+          <a href="https://wa.me/5543998245660?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20na%20Aprendiva." target="_blank" rel="noopener"><strong>(43) 99824-5660</strong></a>.
+          Para dúvida sobre um curso específico, fale primeiro com o vendedor dele.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p><strong style="color:var(--texto)">▶ Aprendiva</strong> — aprenda com quem ensina de verdade.<br>
+      Feito por Matheus Bayer — Ibaiti-PR. Vitrine de cursos de professores independentes;
+      pagamento direto ao vendedor nesta fase.</p>
+    <div class="links">
+      <button type="button" data-ir="termos">Termos e privacidade</button>
+      <button type="button" data-ir="vender">Quero vender</button>
+      <a href="https://wa.me/5543998245660?text=Ol%C3%A1!%20Vim%20pela%20Aprendiva." target="_blank" rel="noopener">Suporte no WhatsApp (43) 99824-5660</a>
+      <a href="https://mattheusbayer.github.io/links/" target="_blank" rel="noopener">Página de links do Matheus</a>
+    </div>
+    <p style="font-size:.9rem">Comissão de lançamento de 8% para vendedores, sem mensalidade. Não prometemos
+      vendas nem resultado de aprendizagem.</p>
+  </footer>
+</main>
+
+<!-- ================= MODAL DETALHE / COMPRA ================= -->
+<div class="modal-fundo" id="modal-fundo" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detalhe-titulo">
+    <button class="fechar" type="button" id="modal-fechar" aria-label="Fechar detalhe do curso">✕</button>
+    <div id="detalhe-conteudo"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   Aprendiva — MVP em arquivo único (HTML/CSS/JS, sem biblioteca externa)
+   Comissão de lançamento: 8% (configurável na constante abaixo; quando as
+   tabelas do Supabase estiverem ativas, o valor de plat_config manda).
+   Pagamento nesta fase: direto ao vendedor (link dele ou WhatsApp).
+   A plataforma registra o interesse/pedido e cobra a comissão por Pix no
+   fechamento mensal. Split automático ainda NÃO está ligado.
+   ===================================================================== */
+const COMISSAO_PERCENTUAL = 8;
+const SUPABASE_URL = "https://zqmrsxzvzehkrihfkyxg.supabase.co";
+const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpxbXJzeHp2emVoa3JpaGZreXhnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMzIzMzAsImV4cCI6MjExMzkwODMzMH0.m_Fe6GDJoyc2Led9IW7eJq-Srwd1NzaVgoTUWzpJT2Q";
+const WHATS_SUPORTE = "5543998245660"; /* (43) 99824-5660 */
+const CATEGORIAS = ["Todas","Robótica","Programação","IA","Para professores","Criatividade","Negócios","Outros"];
+const GRADIENTES = {
+  "Robótica":"linear-gradient(135deg,#8B5CFF,#00F6FF)",
+  "Programação":"linear-gradient(135deg,#00F6FF,#39FF6A)",
+  "IA":"linear-gradient(135deg,#FF2E88,#8B5CFF)",
+  "Para professores":"linear-gradient(135deg,#FF8A00,#FFE600)",
+  "Negócios":"linear-gradient(135deg,#39FF6A,#00F6FF)",
+  "Criatividade":"linear-gradient(135deg,#FF2E88,#FF8A00)",
+  "Outros":"linear-gradient(135deg,#8B5CFF,#FF2E88)"
+};
+
+/* Vitrine inicial: produtos reais do Matheus.
+   Links de pagamento só onde já existiam no workspace (página de links):
+   10 Projetos de Robótica + 3 livros de colorir. Os demais vão para o
+   WhatsApp dele — nenhum link foi inventado. */
+const CURSOS_VITRINE = [
+  {id:"vitrine-robotica", titulo:"10 Projetos de Robótica para Começar",
+   descricao:"Planilha + tutoriais passo a passo com código para montar 10 projetos de robótica com Arduino, do zero, com guia de fundamentos e suporte no WhatsApp. Sem videoaulas e sem kit físico: material escrito para você reproduzir.",
+   preco:47, categoria:"Robótica", capa_cor:"#8B5CFF", capa_emoji:"🤖", capa_url:null,
+   link_pagamento:"https://matheusbayer04.hotmart.host/10-projetos-de-robotica-para-comecar-planilha-tutoriais-348c1162-79b1-48d7-af3a-e1753e8a08d5",
+   contato_whatsapp:WHATS_SUPORTE, vendedor_nome:"Matheus Bayer", vendedor_email:"", status:"aprovado", do_dono:true},
+  {id:"vitrine-ia-sala", titulo:"IA na Sala de Aula sem Bagunça",
+   descricao:"Material do Prof. Matheus Bayer sobre usar inteligência artificial no ensino de tecnologia com organização: o que usar, como orientar os alunos e como não perder o controle da aula. Detalhes de formato e entrega combinados direto com ele no WhatsApp.",
+   preco:24.90, categoria:"IA", capa_cor:"#FF2E88", capa_emoji:"🧠", capa_url:null,
+   link_pagamento:null, contato_whatsapp:WHATS_SUPORTE,
+   vendedor_nome:"Matheus Bayer", vendedor_email:"", status:"aprovado", do_dono:true},
+  {id:"vitrine-criptografia", titulo:"Missão Criptografia",
+   descricao:"Criptografia em Python na prática, no estilo das aulas do Prof. Matheus para o Ensino Médio: cifra de César e desafios passo a passo para entender como mensagens secretas funcionam programando. Detalhes e entrega pelo WhatsApp.",
+   preco:24.90, categoria:"Programação", capa_cor:"#00F6FF", capa_emoji:"🔐", capa_url:null,
+   link_pagamento:null, contato_whatsapp:WHATS_SUPORTE,
+   vendedor_nome:"Matheus Bayer", vendedor_email:"", status:"aprovado", do_dono:true},
+  {id:"vitrine-livro-magia", titulo:"Livro de Colorir: Escola de Magia",
+   descricao:"30 desenhos detalhados em PDF A4 para imprimir em casa e colorir. Tema original de escola de magia, sem marca de terceiros. Garantia de 7 dias pela página de compra.",
+   preco:19.90, categoria:"Criatividade", capa_cor:"#8B5CFF", capa_emoji:"🪄", capa_url:null,
+   link_pagamento:"https://go.hotmart.com/T109068837N", contato_whatsapp:WHATS_SUPORTE,
+   vendedor_nome:"Matheus Bayer", vendedor_email:"", status:"aprovado", do_dono:true},
+  {id:"vitrine-livro-robos", titulo:"Livro de Colorir: Robôs Fofos",
+   descricao:"30 desenhos detalhados em PDF A4 para imprimir em casa e colorir, com robôs fofos em tema original. Garantia de 7 dias pela página de compra.",
+   preco:19.90, categoria:"Criatividade", capa_cor:"#00F6FF", capa_emoji:"🤖", capa_url:null,
+   link_pagamento:"https://go.hotmart.com/F109068895Q", contato_whatsapp:WHATS_SUPORTE,
+   vendedor_nome:"Matheus Bayer", vendedor_email:"", status:"aprovado", do_dono:true},
+  {id:"vitrine-livro-animais", titulo:"Livro de Colorir: Animais Fofos",
+   descricao:"30 desenhos detalhados em PDF A4 para imprimir em casa e colorir, com animais fofos em tema original. Garantia de 7 dias pela página de compra.",
+   preco:19.90, categoria:"Criatividade", capa_cor:"#FF8A00", capa_emoji:"🐻", capa_url:null,
+   link_pagamento:"https://go.hotmart.com/L109068947Q", contato_whatsapp:WHATS_SUPORTE,
+   vendedor_nome:"Matheus Bayer", vendedor_email:"", status:"aprovado", do_dono:true},
+  {id:"vitrine-planilha", titulo:"Planilha Financeira do Autônomo",
+   descricao:"Planilha para o autônomo organizar entradas, saídas e enxergar para onde o dinheiro está indo, sem complicação. Detalhes e entrega combinados direto com o Matheus no WhatsApp.",
+   preco:19.90, categoria:"Negócios", capa_cor:"#39FF6A", capa_emoji:"📈", capa_url:null,
+   link_pagamento:null, contato_whatsapp:WHATS_SUPORTE,
+   vendedor_nome:"Matheus Bayer", vendedor_email:"", status:"aprovado", do_dono:true},
+  {id:"vitrine-preco-certo", titulo:"Preço Certo do Freelancer",
+   descricao:"Material para freelancer calcular o preço do serviço sem chutar: custos, tempo e margem na conta, para parar de cobrar barato demais. Detalhes e entrega combinados direto com o Matheus no WhatsApp.",
+   preco:19.90, categoria:"Negócios", capa_cor:"#FFE600", capa_emoji:"💰", capa_url:null,
+   link_pagamento:null, contato_whatsapp:WHATS_SUPORTE,
+   vendedor_nome:"Matheus Bayer", vendedor_email:"", status:"aprovado", do_dono:true}
+];
+
+/* ---------------- utilidades ---------------- */
+function esc(v){
+  return String(v == null ? "" : v)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function moeda(v){
+  const n = Number(v) || 0;
+  return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+}
+function arredondar(v){ return Math.round((Number(v)||0)*100)/100; }
+function calcular(preco, taxaGatewayPercentual, comissaoPercentual){
+  const p = Math.max(0, Number(preco)||0);
+  const pct = (comissaoPercentual == null ? COMISSAO_PERCENTUAL : Number(comissaoPercentual));
+  const taxaPct = Math.max(0, Number(taxaGatewayPercentual)||0);
+  const comissao = arredondar(p * pct / 100);
+  const gateway = arredondar(p * taxaPct / 100);
+  const liquido = arredondar(p - comissao - gateway);
+  const referencia = arredondar(p * 9.9/100 + (p > 0 ? 2.49 : 0));
+  return {preco:p, comissaoPercentual:pct, comissao:comissao,
+          taxaGatewayPercentual:taxaPct, gateway:gateway, liquido:liquido,
+          referenciaMercado:referencia, liquidoReferencia:arredondar(p - referencia)};
+}
+function urlHttpsValida(v){
+  if(!v) return false;
+  try{ const u = new URL(String(v).trim()); return u.protocol === "https:" && !!u.hostname; }
+  catch(e){ return false; }
+}
+function normalizarWhats(v){
+  let d = String(v||"").replace(/\D/g,"");
+  if(d.length === 10 || d.length === 11) d = "55" + d;
+  return /^[0-9]{10,15}$/.test(d) ? d : "";
+}
+function emailValido(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v||"").trim()); }
+function ehUuid(v){ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||"")); }
+function linkWhats(numero, texto){
+  const d = normalizarWhats(numero);
+  if(!d) return "";
+  return "https://wa.me/" + d + "?text=" + encodeURIComponent(texto || "Olá!");
+}
+function lerJSON(chave, padrao){
+  try{ const s = localStorage.getItem(chave); return s ? JSON.parse(s) : padrao; }
+  catch(e){ return padrao; }
+}
+function gravarJSON(chave, valor){
+  try{ localStorage.setItem(chave, JSON.stringify(valor)); return true; }
+  catch(e){ return false; }
+}
+function $(id){ return document.getElementById(id); }
+function texto(id){ const el = $(id); return el ? el.value.trim() : ""; }
+function mostrarErro(id, msg){
+  const el = document.querySelector('[data-erro="'+id+'"]');
+  if(el) el.textContent = msg || "";
+  const campo = $(id);
+  if(campo) campo.setAttribute("aria-invalid", msg ? "true" : "false");
+  return !msg;
+}
+let toastTimer = null;
+function toast(msg){
+  const t = $("toast"); if(!t) return;
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.hidden = true; }, 6000);
+}
+
+/* ---------------- estado ---------------- */
+const estado = {
+  cursosRemotos: [],          /* plat_catalogo, quando as tabelas existirem */
+  cursosLocais: lerJSON("aprendiva_cursos_locais", []),
+  pedidos: lerJSON("aprendiva_pedidos", []),
+  vendasLocais: lerJSON("aprendiva_vendas_locais", []), /* vendas SIMULADAS do demo */
+  /* Painéis remotos (Supabase), preenchidos só logado + tabelas ativas: */
+  perfilRemoto: null,         /* plat_perfis do usuário logado (papel/tipo/trava) */
+  pedidosRemotos: [],         /* plat_pedidos visíveis ao logado (RLS) */
+  vendasRemotas: [],          /* plat_vendas próprias (vendedor) ou todas (admin) */
+  pendentesRemotos: [],       /* plat_cursos pendentes (só admin enxerga os alheios) */
+  perfisRemotos: {},          /* id -> nome (só admin lê todos) */
+  resumoDono: null,           /* rpc plat_resumo_dono (só admin) */
+  paineisRemotosAtivos: false,
+  erroPaineisRemotos: "",
+  usuario: lerJSON("aprendiva_usuario", null),   /* {nome,email,tipo,modo,id?} sem senha */
+  accessToken: null,
+  comissaoAtual: COMISSAO_PERCENTUAL,
+  supabaseAtivo: false,
+  categoria: "Todas",
+  busca: "",
+  editandoId: null,
+  cursoAbertoId: null
+};
+try{ estado.accessToken = sessionStorage.getItem("aprendiva_access_token") || null; }catch(e){}
+
+function todosCursos(){
+  const idsRemotos = {};
+  estado.cursosRemotos.forEach(function(c){ idsRemotos[c.id] = true; });
+  const locais = estado.cursosLocais.filter(function(c){ return !idsRemotos[c.id]; });
+  const remotosTitulos = {};
+  estado.cursosRemotos.forEach(function(c){ remotosTitulos[String(c.titulo||"").toLowerCase()] = true; });
+  const vitrine = CURSOS_VITRINE.filter(function(c){
+    return !remotosTitulos[c.titulo.toLowerCase()];
+  });
+  /* Catálogo PÚBLICO só com curso aprovado: pendente fica fora (visível só
+     no painel do vendedor e na fila do dono) e oculto também não aparece.
+     Moderação de verdade, igual ao plat_catalogo do Supabase. */
+  return vitrine.concat(estado.cursosRemotos, locais)
+    .filter(function(c){ return c.status === "aprovado"; });
+}
+function acharCurso(id){
+  return todosCursos().concat(estado.cursosLocais)
+    .find(function(c){ return String(c.id) === String(id); }) || null;
+}
+function normalizarTexto(v){
+  /* Busca sem acento: "robotica" encontra "Robótica". */
+  return String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+function filtrarCursos(lista, busca, categoria){
+  const termo = normalizarTexto(busca).trim();
+  return (lista||[]).filter(function(c){
+    if(categoria && categoria !== "Todas" && c.categoria !== categoria) return false;
+    if(!termo) return true;
+    const alvo = normalizarTexto(c.titulo+" "+c.descricao+" "+c.categoria+" "+(c.vendedor_nome||""));
+    return termo.split(/\s+/).every(function(p){ return alvo.indexOf(p) !== -1; });
+  });
+}
+function salvarLocais(){ gravarJSON("aprendiva_cursos_locais", estado.cursosLocais); }
+function salvarPedidos(){ gravarJSON("aprendiva_pedidos", estado.pedidos); }
+function salvarVendasLocais(){ gravarJSON("aprendiva_vendas_locais", estado.vendasLocais); }
+function logadoRemoto(){
+  return !!(estado.accessToken && estado.usuario && ehUuid(estado.usuario.id));
+}
+function ehAdminRemoto(){
+  return !!(estado.paineisRemotosAtivos && estado.perfilRemoto &&
+            estado.perfilRemoto.papel === "admin");
+}
+function comissaoDoVendedor(){
+  /* Percentual do vendedor logado: o travado no perfil, se ainda vigente;
+     senão o percentual global vigente (plat_config). */
+  const p = estado.perfilRemoto;
+  if(p && p.comissao_percentual_travada != null && p.comissao_travada_ate &&
+     new Date(p.comissao_travada_ate).getTime() > Date.now()){
+    return {percentual:Number(p.comissao_percentual_travada), travadaAte:p.comissao_travada_ate};
+  }
+  return {percentual:estado.comissaoAtual, travadaAte:null};
+}
+function dataElegivelComissao(venda){
+  /* Comissão só pode ser cobrada após a liquidação (confirmada pelo dono)
+     E os 7 dias de arrependimento contados do registro da venda. */
+  const base = new Date(venda && venda.criado_em).getTime();
+  return isFinite(base) ? new Date(base + 7*24*60*60*1000) : null;
+}
+function elegivelComissao(venda){
+  const d = dataElegivelComissao(venda);
+  return !!d && d.getTime() <= Date.now();
+}
+function rotuloStatusVenda(status){
+  return {
+    registrada:"registrada — aguardando conferência, liquidação e os 7 dias de arrependimento",
+    comissao_pendente:"confirmada — comissão a receber no fechamento mensal",
+    comissao_paga:"comissão paga",
+    reembolsada:"reembolsada — comissão estornada/não devida"
+  }[status] || String(status||"registrada");
+}
+function tituloDoCursoId(id){
+  const c = acharCurso(id) ||
+    estado.pendentesRemotos.find(function(x){ return String(x.id)===String(id); }) ||
+    estado.cursosLocais.find(function(x){ return String(x.id)===String(id); });
+  return c ? c.titulo : "Curso " + String(id||"").slice(0,8);
+}
+function salvarUsuario(){
+  if(estado.usuario) gravarJSON("aprendiva_usuario", estado.usuario);
+  else { try{ localStorage.removeItem("aprendiva_usuario"); }catch(e){} }
+  atualizarChipUsuario();
+}
+
+/* ---------------- Supabase (REST puro, sem biblioteca) ---------------- */
+async function apiSupabase(caminho, opcoes){
+  opcoes = opcoes || {};
+  const controle = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  const timer = controle ? setTimeout(function(){ controle.abort(); }, 6000) : null;
+  try{
+    const r = await fetch(SUPABASE_URL + caminho, {
+      method: opcoes.method || "GET",
+      signal: controle ? controle.signal : undefined,
+      headers: Object.assign({
+        "apikey": SUPABASE_ANON,
+        "Authorization": "Bearer " + (estado.accessToken || SUPABASE_ANON),
+        "Content-Type": "application/json"
+      }, opcoes.headers || {}),
+      body: opcoes.body ? JSON.stringify(opcoes.body) : undefined
+    });
+    const txt = await r.text();
+    let dados = null;
+    try{ dados = txt ? JSON.parse(txt) : null; }catch(e){ dados = txt; }
+    if(!r.ok){
+      const msg = (dados && (dados.message || dados.msg || dados.error_description || dados.error)) || ("HTTP " + r.status);
+      throw new Error(msg);
+    }
+    return dados;
+  } finally { if(timer) clearTimeout(timer); }
+}
+async function verificarSupabase(){
+  try{
+    const cfg = await apiSupabase("/rest/v1/plat_config?select=comissao_percentual&id=eq.1");
+    if(Array.isArray(cfg) && cfg.length && isFinite(Number(cfg[0].comissao_percentual))){
+      estado.comissaoAtual = Number(cfg[0].comissao_percentual);
+    }
+    const catalogo = await apiSupabase("/rest/v1/plat_catalogo?select=*&order=criado_em.desc");
+    if(Array.isArray(catalogo)){
+      estado.cursosRemotos = catalogo.map(function(c){
+        return Object.assign({}, c, {preco:Number(c.preco)||0, remoto:true});
+      });
+    }
+    estado.supabaseAtivo = true;
+    $("banner-demo").hidden = true;
+  }catch(e){
+    estado.supabaseAtivo = false;
+    $("banner-demo").hidden = false;
+  }
+  const selo = $("selo-comissao");
+  if(selo) selo.textContent = String(estado.comissaoAtual).replace(".",",") + "%";
+  renderCatalogo();
+  if(estado.supabaseAtivo && logadoRemoto()) await carregarPaineisRemotos();
+  else { renderPainel(); renderDono(); }
+}
+/* Painéis conectados ao Supabase: só com login de verdade (uuid) e tabelas
+   respondendo. Sem isso, os painéis seguem demo local rotulado — nunca
+   fingem dado real. Quem protege é o RLS: vendedor lê o dele, admin lê tudo. */
+async function carregarPaineisRemotos(){
+  if(!logadoRemoto()){
+    estado.paineisRemotosAtivos = false;
+    renderPainel(); renderDono();
+    return false;
+  }
+  try{
+    const perfil = await apiSupabase(
+      "/rest/v1/plat_perfis?select=*&id=eq."+encodeURIComponent(estado.usuario.id));
+    if(!Array.isArray(perfil) || !perfil[0]){
+      throw new Error("perfil não encontrado em plat_perfis para esta conta");
+    }
+    estado.perfilRemoto = perfil[0];
+    const admin = estado.perfilRemoto.papel === "admin";
+    const meus = await apiSupabase(
+      "/rest/v1/plat_cursos?select=*&vendedor_id=eq."+
+      encodeURIComponent(estado.usuario.id)+"&order=criado_em.desc");
+    if(Array.isArray(meus)){
+      /* Sincroniza os cursos remotos próprios na lista local para o painel
+         (editar/remover) enxergar pendente/aprovado/oculto de verdade. */
+      meus.forEach(function(c){
+        const curso = Object.assign({}, c, {
+          preco:Number(c.preco)||0, meu:true, remoto:true,
+          vendedor_nome:estado.perfilRemoto.nome || estado.usuario.nome,
+          vendedor_email:estado.perfilRemoto.email || estado.usuario.email
+        });
+        const i = estado.cursosLocais.findIndex(function(x){ return x.id === c.id; });
+        if(i >= 0) estado.cursosLocais[i] = curso; else estado.cursosLocais.unshift(curso);
+      });
+      salvarLocais();
+    }
+    const pedidos = await apiSupabase(
+      "/rest/v1/plat_pedidos?select=*,plat_cursos(titulo)&order=criado_em.desc&limit=200");
+    estado.pedidosRemotos = Array.isArray(pedidos) ? pedidos.map(function(p){
+      return Object.assign({}, p, {
+        curso_titulo:(p.plat_cursos && p.plat_cursos.titulo) || tituloDoCursoId(p.curso_id),
+        origem:"supabase"
+      });
+    }) : [];
+    const vendas = await apiSupabase(
+      "/rest/v1/plat_vendas?select=*&order=criado_em.desc&limit=200");
+    estado.vendasRemotas = Array.isArray(vendas) ? vendas : [];
+    if(admin){
+      const pendentes = await apiSupabase(
+        "/rest/v1/plat_cursos?select=*&status=eq.pendente&order=criado_em.asc&limit=200");
+      estado.pendentesRemotos = Array.isArray(pendentes) ? pendentes : [];
+      const perfis = await apiSupabase("/rest/v1/plat_perfis?select=id,nome&limit=500");
+      estado.perfisRemotos = {};
+      if(Array.isArray(perfis)) perfis.forEach(function(p){ estado.perfisRemotos[p.id] = p.nome; });
+      estado.resumoDono = await apiSupabase("/rest/v1/rpc/plat_resumo_dono",
+        {method:"POST", body:{}});
+    }else{
+      estado.pendentesRemotos = [];
+      estado.perfisRemotos = {};
+      estado.resumoDono = null;
+    }
+    estado.paineisRemotosAtivos = true;
+    estado.erroPaineisRemotos = "";
+  }catch(e){
+    estado.paineisRemotosAtivos = false;
+    estado.erroPaineisRemotos = e.message;
+  }
+  renderCatalogo(); renderPainel(); renderDono();
+  return estado.paineisRemotosAtivos;
+}
+
+/* ---------------- catálogo ---------------- */
+function capaHTML(curso, grande){
+  const selos = [];
+  if(Number(curso.preco) === 0) selos.push('<span class="selo verde">Grátis</span>');
+  if(curso.do_dono) selos.push('<span class="selo rosa">⭐ Do Matheus</span>');
+  if(curso.status === "pendente") selos.push('<span class="selo amarelo">⏳ Pendente de aprovação</span>');
+  const selo = selos.length ? '<span style="position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap">'+selos.join("")+"</span>" : "";
+  if(curso.capa_url && urlHttpsValida(curso.capa_url)){
+    return '<div class="capa">'+selo+'<img src="'+esc(curso.capa_url)+'" alt="Capa do curso '+esc(curso.titulo)+'" loading="lazy" referrerpolicy="no-referrer"></div>';
+  }
+  /* capa_cor so entra no CSS se for hex valido (#RRGGBB): qualquer outra
+     coisa (ex.: dado adulterado no localStorage) cai no gradiente padrao,
+     sem injecao de CSS no atributo style. */
+  const corValida = /^#[0-9A-Fa-f]{6}$/.test(curso.capa_cor||"");
+  const fundo = (corValida && curso.meu)
+    ? "linear-gradient(135deg,"+curso.capa_cor+",#160A3D)"
+    : (GRADIENTES[curso.categoria] || "linear-gradient(135deg,#8B5CFF,#160A3D)");
+  const estilo = "background:"+fundo;
+  return '<div class="capa" style="'+estilo+'" aria-hidden="true">'+selo+
+    "<span>"+esc(curso.capa_emoji||"🎓")+"</span></div>";
+}
+function cardHTML(curso){
+  const preco = Number(curso.preco)||0;
+  return '<article class="card">'+capaHTML(curso)+
+    '<div class="card-corpo">'+
+      '<span class="card-cat">'+esc(curso.categoria||"Outros")+"</span>"+
+      "<h3>"+esc(curso.titulo)+"</h3>"+
+      '<p class="vendedor">por <strong>'+esc(curso.vendedor_nome||"Vendedor")+"</strong>"+
+        (curso.do_dono ? " · dono da Aprendiva" : "")+"</p>"+
+      '<p class="desc">'+esc(curso.descricao)+"</p>"+
+      '<div class="card-rodape">'+
+        '<span class="preco'+(preco===0?" gratis":"")+'">'+(preco===0?"Grátis":moeda(preco))+"</span>"+
+        '<button class="btn btn-primario btn-pequeno" type="button" data-detalhe="'+esc(curso.id)+'">Ver curso →</button>'+
+      "</div>"+
+    "</div></article>";
+}
+function renderChips(){
+  $("chips").innerHTML = CATEGORIAS.map(function(cat){
+    const ativo = estado.categoria === cat;
+    return '<button class="chip" type="button" data-categoria="'+esc(cat)+
+      '" aria-pressed="'+(ativo?"true":"false")+'">'+esc(cat)+"</button>";
+  }).join("");
+}
+function renderCatalogo(){
+  renderChips();
+  const lista = filtrarCursos(todosCursos(), estado.busca, estado.categoria);
+  $("catalogo").innerHTML = lista.map(cardHTML).join("");
+  $("catalogo-vazio").hidden = lista.length > 0;
+  $("catalogo-contagem").textContent = lista.length === 1
+    ? "1 curso encontrado." : lista.length + " cursos encontrados.";
+}
+
+/* ---------------- detalhe + compra ---------------- */
+function abrirDetalhe(id){
+  const curso = acharCurso(id);
+  if(!curso){ toast("Curso não encontrado."); return; }
+  estado.cursoAbertoId = curso.id;
+  const preco = Number(curso.preco)||0;
+  const calc = calcular(preco, 0, estado.comissaoAtual);
+  const destino = curso.link_pagamento && urlHttpsValida(curso.link_pagamento)
+    ? "o link de pagamento do vendedor"
+    : "o WhatsApp do vendedor";
+  const u = estado.usuario || {};
+  $("detalhe-conteudo").innerHTML =
+    capaHTML(curso, true) +
+    '<div class="modal-corpo">' +
+      '<span class="card-cat">'+esc(curso.categoria||"Outros")+"</span>" +
+      '<h2 id="detalhe-titulo">'+esc(curso.titulo)+"</h2>" +
+      '<p style="color:var(--suave);margin:0 0 12px">por <strong style="color:var(--texto)">'+
+        esc(curso.vendedor_nome||"Vendedor")+"</strong>"+
+        (curso.do_dono ? " · professor de robótica, IA e programação em Ibaiti-PR, dono da Aprendiva" : "")+"</p>" +
+      (curso.status !== "aprovado"
+        ? '<p class="aviso">⏳ <strong>Em análise — ainda não está à venda.</strong> Este curso está '+
+          esc(curso.status === "oculto" ? "oculto" : "pendente de aprovação")+
+          ", fora do catálogo público, e só pode ser comprado depois que o dono aprovar. "+
+          "Você está vendo esta prévia pelo painel do vendedor/fila do dono.</p>"
+        : "") +
+      "<p>"+esc(curso.descricao)+"</p>" +
+      '<div class="aviso"><strong>Como é a compra:</strong> você registra seu interesse aqui e é levado para '+
+        destino+". O pagamento é <strong>direto ao vendedor</strong> — a Aprendiva não segura o seu dinheiro, "+
+        "o split automático ainda não está ligado, e a comissão de "+esc(String(estado.comissaoAtual).replace(".",","))+
+        "% do vendedor só é cobrada por Pix no fechamento mensal, após a liquidação da venda e os 7 dias "+
+        "de arrependimento. Acesso, suporte e reembolso em até 7 dias são do vendedor.</div>" +
+      (curso.status !== "aprovado"
+        ? '<button class="btn" type="button" id="btn-comprar" disabled style="width:100%;margin-top:20px" '+
+          'aria-disabled="true">Em análise — compra indisponível até a aprovação</button>'
+        : '<form id="form-compra" novalidate style="margin-top:20px">' +
+        '<div class="dupla">' +
+          '<div class="campo"><label for="b-nome">Seu nome *</label>' +
+            '<input type="text" id="b-nome" maxlength="120" autocomplete="name" value="'+esc(u.nome||"")+'" placeholder="Seu nome">' +
+            '<p class="erro" data-erro="b-nome"></p></div>' +
+          '<div class="campo"><label for="b-email">Seu e-mail *</label>' +
+            '<input type="email" id="b-email" maxlength="254" autocomplete="email" value="'+esc(u.email||"")+'" placeholder="voce@exemplo.com">' +
+            '<p class="erro" data-erro="b-email"></p></div>' +
+        "</div>" +
+        '<div class="campo"><label for="b-whatsapp">Seu WhatsApp (opcional)</label>' +
+          '<input type="tel" id="b-whatsapp" autocomplete="tel" placeholder="(43) 99999-9999">' +
+          '<p class="ajuda">Compartilhado só com o vendedor deste curso, para ele liberar seu acesso.</p>' +
+          '<p class="erro" data-erro="b-whatsapp"></p></div>' +
+        '<p class="ajuda">🔒 <strong>Privacidade:</strong> nome, e-mail e WhatsApp (se informar) são usados só '+
+          "para registrar seu interesse e compartilhados com o vendedor deste curso, para ele liberar seu "+
+          "acesso e dar suporte. Não vendemos seus dados nem coletamos dado de cartão. Acesso, correção ou "+
+          "exclusão: Matheus Bayer, WhatsApp (43) 99824-5660 ou matheusbayer04@gmail.com — detalhes na aba "+
+          "Termos e privacidade.</p>" +
+        '<div class="aceite">' +
+          '<input type="checkbox" id="b-consentimento">' +
+          '<label for="b-consentimento">Concordo em compartilhar meu nome, e-mail e WhatsApp (se informar) '+
+            "com o vendedor deste curso para contato e liberação do acesso. *</label>" +
+        "</div>" +
+        '<p class="erro" data-erro="b-consentimento"></p>' +
+        '<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:8px 0 14px">' +
+          '<span class="preco'+(preco===0?" gratis":"")+'" style="font-size:1.8rem">'+
+            (preco===0?"Grátis":moeda(preco))+"</span>" +
+          (preco>0 ? '<span style="color:var(--suave);font-size:.92rem">comissão da plataforma ('+
+            esc(String(estado.comissaoAtual).replace(".",","))+"%): "+moeda(calc.comissao)+
+            " — paga pelo vendedor, não é taxa extra para você</span>" : "") +
+        "</div>" +
+        '<button class="btn btn-primario" type="submit" id="btn-comprar" style="width:100%">'+
+          (preco===0 ? "Quero este curso grátis →" : "Comprar — ir para o pagamento do vendedor →")+"</button>" +
+        '<p class="erro" id="compra-erro" role="alert"></p>' +
+      "</form>") +
+    "</div>";
+  $("modal-fundo").hidden = false;
+  const nome = $("b-nome"); if(nome) nome.focus();
+  const formCompra = $("form-compra");
+  if(formCompra) formCompra.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    comprar(curso);
+  });
+}
+function fecharDetalhe(){
+  $("modal-fundo").hidden = true;
+  estado.cursoAbertoId = null;
+}
+async function registrarPedidoSupabase(curso, comprador){
+  /* Só curso remoto (uuid de plat_cursos) aceita pedido: o banco exige FK
+     para curso aprovado. Curso de vitrine/local fica só no navegador. */
+  if(!ehUuid(curso.id)) return false;
+  await apiSupabase("/rest/v1/plat_pedidos", {
+    method:"POST",
+    headers:{"Prefer":"return=minimal"},
+    body:{
+      curso_id: curso.id,
+      comprador_nome: comprador.nome,
+      comprador_email: comprador.email,
+      comprador_whatsapp: comprador.whatsapp || null,
+      status: "clicou_pagamento"
+    }
+  });
+  return true;
+}
+async function comprar(curso){
+  if(!curso || curso.status !== "aprovado"){
+    toast("Este curso ainda está em análise e não pode ser comprado.");
+    return;
+  }
+  const nome = texto("b-nome"), email = texto("b-email").toLowerCase();
+  const whatsBruto = texto("b-whatsapp");
+  const whats = whatsBruto ? normalizarWhats(whatsBruto) : "";
+  let ok = true;
+  ok = mostrarErro("b-nome", nome.length >= 2 ? "" : "Informe seu nome (mínimo de 2 letras).") && ok;
+  ok = mostrarErro("b-email", emailValido(email) ? "" : "Informe um e-mail válido.") && ok;
+  ok = mostrarErro("b-whatsapp", (!whatsBruto || whats) ? "" : "WhatsApp inválido: informe DDD + número.") && ok;
+  const consentiu = $("b-consentimento") && $("b-consentimento").checked;
+  ok = mostrarErro("b-consentimento",
+    consentiu ? "" : "Você precisa concordar em compartilhar seus dados com o vendedor deste curso.") && ok;
+  if(!ok) return;
+
+  /* Abre a aba ja no clique: depois do await do registro, o navegador
+     pode bloquear window.open como popup. Navega para o destino no fim. */
+  let janela = null;
+  try{ janela = window.open("about:blank", "_blank"); }catch(e){}
+  if(janela){ try{ janela.opener = null; }catch(e){} }
+
+  const preco = Number(curso.preco)||0;
+  const calc = calcular(preco, 0, estado.comissaoAtual);
+  const pedido = {
+    id: "pedido-" + Date.now() + "-" + Math.floor(Math.random()*100000),
+    curso_id: curso.id, curso_titulo: curso.titulo,
+    vendedor_nome: curso.vendedor_nome || "", vendedor_email: curso.vendedor_email || "",
+    meu_curso: !!curso.meu, do_dono: !!curso.do_dono,
+    comprador_nome: nome, comprador_email: email, comprador_whatsapp: whats,
+    preco: preco, comissao_percentual: estado.comissaoAtual, comissao_valor: calc.comissao,
+    status: "clicou_pagamento", /* interesse: sem status de comissão — não é venda */
+    origem: "local", criado_em: new Date().toISOString()
+  };
+  try{
+    if(await registrarPedidoSupabase(curso, {nome:nome, email:email, whatsapp:whats})){
+      pedido.origem = "supabase";
+    }
+  }catch(e){
+    pedido.origem = "local";
+    const ce = $("compra-erro");
+    if(ce) ce.textContent = "Não consegui registrar no servidor ("+e.message+"); o interesse ficou salvo neste navegador.";
+  }
+  estado.pedidos.unshift(pedido);
+  salvarPedidos();
+
+  let destino = "";
+  if(curso.link_pagamento && urlHttpsValida(curso.link_pagamento)){
+    destino = curso.link_pagamento;
+  }else{
+    destino = linkWhats(curso.contato_whatsapp || WHATS_SUPORTE,
+      "Olá! Vim pela Aprendiva e quero o curso \""+curso.titulo+"\" ("+moeda(preco)+"). Meu nome é "+nome+".");
+  }
+  toast("Interesse registrado"+(pedido.origem==="supabase" ? " no servidor" : " neste navegador (demo local)")+
+        ". Abrindo o pagamento direto com o vendedor…");
+  fecharDetalhe();
+  renderAluno(); renderPainel(); renderDono();
+  if(destino && janela && !janela.closed){ janela.location.href = destino; }
+  else if(destino){ window.open(destino, "_blank", "noopener"); }
+  else if(janela && !janela.closed){ janela.close(); }
+}
+
+/* ---------------- vender: prévia + calculadora ---------------- */
+function lerFormularioCurso(){
+  const precoTxt = texto("f-preco").replace(",",".");
+  return {
+    vendedor_nome: texto("f-vendedor-nome"),
+    vendedor_email: texto("f-vendedor-email").toLowerCase(),
+    contato_whatsapp: normalizarWhats(texto("f-whatsapp")),
+    whatsapp_bruto: texto("f-whatsapp"),
+    titulo: texto("f-titulo"),
+    descricao: texto("f-descricao"),
+    preco: precoTxt === "" ? NaN : Number(precoTxt),
+    categoria: $("f-categoria").value,
+    capa_emoji: $("f-emoji").value,
+    capa_cor: $("f-cor").value,
+    capa_url: texto("f-capa-url") || null,
+    link_pagamento: texto("f-link") || null,
+    taxa_gateway_percentual: Number(texto("f-taxa-gateway").replace(",",".")) || 0
+  };
+}
+function renderCalculadora(){
+  const d = lerFormularioCurso();
+  const preco = isFinite(d.preco) ? d.preco : 0;
+  const minha = comissaoDoVendedor();
+  const c = calcular(preco, d.taxa_gateway_percentual, minha.percentual);
+  const pct = String(minha.percentual).replace(".",",");
+  const travaTxt = minha.travadaAte
+    ? "travada no seu perfil até "+new Date(minha.travadaAte).toLocaleDateString("pt-BR")
+    : "percentual vigente na entrada, registrado no perfil e travado por 12 meses";
+  const custoAprendiva = arredondar(c.comissao + c.gateway);
+  const diferenca = arredondar(c.referenciaMercado - custoAprendiva);
+  const veredito = preco <= 0 ? "" :
+    (diferenca > 0
+      ? "Nesta simulação, a Aprendiva sai "+moeda(diferenca)+" mais barata que a referência."
+      : diferenca < 0
+        ? "Nesta simulação, a Aprendiva sai "+moeda(-diferenca)+" MAIS CARA que a referência — no cartão isso pode acontecer; compare o meio de pagamento real dos seus alunos."
+        : "Nesta simulação, os custos empatam.");
+  $("calculadora").innerHTML =
+    "<table>" +
+    "<tr><td>Preço do curso</td><td>"+moeda(c.preco)+"</td></tr>" +
+    "<tr><td>Comissão Aprendiva ("+esc(pct)+"%, "+esc(travaTxt)+")</td><td>− "+moeda(c.comissao)+"</td></tr>" +
+    "<tr><td>Taxa do gateway ("+esc(String(c.taxaGatewayPercentual).replace(".",","))+"% — simulação editável)</td><td>− "+moeda(c.gateway)+"</td></tr>" +
+    '<tr class="liquido"><td>Você recebe por venda</td><td>'+moeda(c.liquido)+"</td></tr>" +
+    '<tr class="comparativo"><td>Comparativo: referência Hotmart 9,9% + R$ 2,49 (ajuda oficial, 26/12/2026)</td><td>− '+
+      moeda(c.referenciaMercado)+" (sobraria "+moeda(c.liquidoReferencia)+")</td></tr>" +
+    "</table>" +
+    (veredito ? '<p class="ajuda" style="margin-top:8px"><strong>'+esc(veredito)+"</strong> "+
+      "Serviços não idênticos: a referência inclui checkout/estrutura daquela plataforma; aqui é vitrine, "+
+      "com pagamento, entrega e suporte do vendedor nesta fase.</p>" : "");
+  return c;
+}
+function renderPrevia(){
+  const d = lerFormularioCurso();
+  const curso = {
+    id:"previa", titulo:d.titulo || "Título do seu curso",
+    descricao:d.descricao || "A descrição do seu curso aparece aqui, do jeitinho que o aluno vai ler.",
+    preco:isFinite(d.preco) ? d.preco : 0, categoria:d.categoria,
+    capa_emoji:d.capa_emoji, capa_cor:d.capa_cor,
+    capa_url:(d.capa_url && urlHttpsValida(d.capa_url)) ? d.capa_url : null,
+    vendedor_nome:d.vendedor_nome || "Seu nome", status:"pendente", meu:true
+  };
+  $("previa").innerHTML = cardHTML(curso);
+  renderCalculadora();
+}
+function validarFormularioCurso(d){
+  let ok = true;
+  ok = mostrarErro("f-vendedor-nome", d.vendedor_nome.length >= 2 ? "" : "Informe seu nome (mínimo de 2 letras).") && ok;
+  ok = mostrarErro("f-vendedor-email", emailValido(d.vendedor_email) ? "" : "Informe um e-mail válido.") && ok;
+  ok = mostrarErro("f-whatsapp",
+    (!d.whatsapp_bruto || d.contato_whatsapp) ? "" : "WhatsApp inválido: informe DDD + número.") && ok;
+  ok = mostrarErro("f-titulo",
+    (d.titulo.length >= 3 && d.titulo.length <= 120) ? "" : "Título precisa ter de 3 a 120 caracteres.") && ok;
+  ok = mostrarErro("f-descricao",
+    (d.descricao.length >= 10 && d.descricao.length <= 2000) ? "" : "Descrição precisa ter de 10 a 2.000 caracteres.") && ok;
+  ok = mostrarErro("f-preco",
+    (isFinite(d.preco) && d.preco >= 0 && d.preco <= 10000) ? "" : "Preço precisa ficar entre R$ 0 e R$ 10.000.") && ok;
+  ok = mostrarErro("f-capa-url",
+    (!d.capa_url || urlHttpsValida(d.capa_url)) ? "" : "A URL da capa precisa começar com https://") && ok;
+  ok = mostrarErro("f-link",
+    (!d.link_pagamento || urlHttpsValida(d.link_pagamento)) ? "" : "O link de pagamento precisa começar com https://") && ok;
+  if(!d.link_pagamento && !d.contato_whatsapp){
+    ok = mostrarErro("f-link", "Informe seu link de pagamento (https) ou seu WhatsApp — o aluno precisa de um caminho para comprar.") && ok;
+  }
+  ok = mostrarErro("f-taxa-gateway",
+    (d.taxa_gateway_percentual >= 0 && d.taxa_gateway_percentual <= 50) ? "" : "Taxa do gateway precisa ficar entre 0% e 50%.") && ok;
+  const aceite = $("f-aceite").checked;
+  ok = mostrarErro("f-aceite", aceite ? "" : "Você precisa aceitar os Termos do Vendedor para cadastrar.") && ok;
+  return ok;
+}
+async function tentarSalvarSupabase(curso, editando){
+  /* Só com conta de verdade logada (uuid) e tabelas ativas. O banco força
+     status 'pendente' e confere todas as validações de novo (RLS).
+     Editando curso que ja existe no Supabase: PATCH no mesmo id (POST
+     criaria um curso duplicado). */
+  if(!estado.accessToken || !estado.usuario || !ehUuid(estado.usuario.id)) return null;
+  const corpo = {
+    titulo: curso.titulo, descricao: curso.descricao,
+    preco: curso.preco, categoria: curso.categoria, capa_cor: curso.capa_cor,
+    capa_emoji: curso.capa_emoji, capa_url: curso.capa_url,
+    link_pagamento: curso.link_pagamento,
+    contato_whatsapp: curso.contato_whatsapp || null
+  };
+  if(editando && editando.remoto && ehUuid(editando.id)){
+    const dadosEdicao = await apiSupabase("/rest/v1/plat_cursos?id=eq."+encodeURIComponent(editando.id), {
+      method:"PATCH", headers:{"Prefer":"return=representation"}, body:corpo
+    });
+    if(!Array.isArray(dadosEdicao) || !dadosEdicao[0]){
+      throw new Error("o servidor não confirmou a edição (curso de outro vendedor ou sem permissão)");
+    }
+    return dadosEdicao[0];
+  }
+  corpo.vendedor_id = estado.usuario.id;
+  corpo.status = "pendente";
+  const dados = await apiSupabase("/rest/v1/plat_cursos", {
+    method:"POST", headers:{"Prefer":"return=representation"}, body:corpo
+  });
+  return Array.isArray(dados) && dados[0] ? dados[0] : null;
+}
+async function salvarCurso(ev){
+  ev.preventDefault();
+  const d = lerFormularioCurso();
+  $("form-curso-erro").textContent = "";
+  if(!validarFormularioCurso(d)){
+    $("form-curso-erro").textContent = "Confira os campos marcados acima e tente de novo.";
+    return;
+  }
+  const editando = estado.editandoId
+    ? estado.cursosLocais.find(function(c){ return c.id === estado.editandoId; }) : null;
+  const curso = {
+    id: editando ? editando.id : "local-" + Date.now() + "-" + Math.floor(Math.random()*100000),
+    titulo:d.titulo, descricao:d.descricao, preco:arredondar(d.preco), categoria:d.categoria,
+    capa_emoji:d.capa_emoji, capa_cor:d.capa_cor, capa_url:d.capa_url,
+    link_pagamento:d.link_pagamento, contato_whatsapp:d.contato_whatsapp || null,
+    vendedor_nome:d.vendedor_nome, vendedor_email:d.vendedor_email,
+    status:"pendente", meu:true, remoto:false,
+    criado_em: editando ? editando.criado_em : new Date().toISOString()
+  };
+  let remoto = null, erroRemoto = "";
+  try{ remoto = await tentarSalvarSupabase(curso, editando); }
+  catch(e){ erroRemoto = e.message; }
+  if(remoto && remoto.id){
+    curso.id = remoto.id; curso.remoto = true; curso.status = remoto.status || "pendente";
+  }
+  if(editando){
+    estado.cursosLocais = estado.cursosLocais.map(function(c){
+      return c.id === editando.id ? curso : c;
+    });
+  }else{
+    estado.cursosLocais.unshift(curso);
+  }
+  salvarLocais();
+  estado.editandoId = null;
+  $("btn-salvar-curso").textContent = "Cadastrar curso →";
+  $("btn-cancelar-edicao").hidden = true;
+  renderCatalogo(); renderPainel(); renderDono();
+  toast((editando ? "Curso atualizado" : "Recebido! Curso cadastrado") +
+    " como pendente de aprovação — fica FORA do catálogo público até o dono aprovar; "+
+    "visível no seu painel e na fila do dono" +
+    (curso.remoto ? " e foi salvo no Supabase." :
+      " (demonstração local, salvo neste navegador"+(erroRemoto ? "; servidor respondeu: "+erroRemoto : "")+")."));
+  mostrarView("painel");
+}
+function editarCurso(id){
+  const c = estado.cursosLocais.find(function(x){ return x.id === id; });
+  if(!c) return;
+  estado.editandoId = id;
+  $("f-vendedor-nome").value = c.vendedor_nome || "";
+  $("f-vendedor-email").value = c.vendedor_email || "";
+  $("f-whatsapp").value = c.contato_whatsapp || "";
+  $("f-titulo").value = c.titulo || "";
+  $("f-descricao").value = c.descricao || "";
+  $("f-preco").value = c.preco;
+  $("f-categoria").value = CATEGORIAS.indexOf(c.categoria) >= 0 ? c.categoria : "Outros";
+  $("f-emoji").value = c.capa_emoji || "🎓";
+  if(/^#[0-9A-Fa-f]{6}$/.test(c.capa_cor||"")) $("f-cor").value = c.capa_cor;
+  $("f-capa-url").value = c.capa_url || "";
+  $("f-link").value = c.link_pagamento || "";
+  $("f-aceite").checked = true;
+  $("btn-salvar-curso").textContent = "Salvar alterações (volta para revisão) →";
+  $("btn-cancelar-edicao").hidden = false;
+  renderPrevia();
+  mostrarView("vender");
+  toast("Editando \""+c.titulo+"\". Ao salvar, ele volta para pendente de aprovação.");
+}
+async function removerCurso(id){
+  const c = estado.cursosLocais.find(function(x){ return x.id === id; });
+  if(!c) return;
+  const remotoLogado = c.remoto && ehUuid(c.id) && estado.accessToken &&
+    estado.usuario && ehUuid(estado.usuario.id);
+  if(!window.confirm("Remover o curso \""+c.titulo+"\""+
+      (remotoLogado ? " da Aprendiva (Supabase) e deste navegador?"
+                    : " deste navegador?"+(c.remoto
+                        ? " Atenção: ele também existe no Supabase e, sem login, continua lá."
+                        : "")))) return;
+  if(remotoLogado){
+    try{
+      await apiSupabase("/rest/v1/plat_cursos?id=eq."+encodeURIComponent(c.id), {method:"DELETE"});
+    }catch(e){
+      toast("Não consegui remover no Supabase ("+e.message+"); o curso foi mantido.");
+      return;
+    }
+  }
+  estado.cursosLocais = estado.cursosLocais.filter(function(x){ return x.id !== id; });
+  salvarLocais();
+  renderCatalogo(); renderPainel(); renderDono();
+  toast(remotoLogado ? "Curso removido da Aprendiva." : "Curso removido deste navegador.");
+}
+
+/* ---------------- painéis ---------------- */
+function totaisHTML(itens){
+  return itens.map(function(t){
+    return '<div class="total"><div class="rotulo">'+esc(t[0])+'</div><div class="valor">'+esc(t[1])+"</div></div>";
+  }).join("");
+}
+function pedidosDosMeusCursos(){
+  return estado.pedidos.filter(function(p){ return p.meu_curso; });
+}
+function vendaItemHTML(v, opcoes){
+  opcoes = opcoes || {};
+  const preco = Number(v.preco)||0, gateway = Number(v.taxa_gateway)||0;
+  const comissao = Number(v.comissao_valor)||0;
+  const liquido = v.liquido_vendedor != null ? Number(v.liquido_vendedor)
+    : arredondar(preco - gateway - comissao);
+  const titulo = v.curso_titulo || tituloDoCursoId(v.curso_id);
+  const elegivel = dataElegivelComissao(v);
+  let acoes = "";
+  if(opcoes.dono && v.status !== "reembolsada"){
+    const attr = opcoes.remota ? "data-status-venda-remota" : "data-status-venda-local";
+    if(v.status === "registrada"){
+      const pode = elegivelComissao(v);
+      acoes += '<button class="btn btn-pequeno btn-primario" type="button" '+attr+'="'+esc(v.id)+
+        '" data-novo-status="comissao_pendente"'+(pode?"":" disabled aria-disabled=\"true\"")+'>'+
+        (pode ? "Confirmar venda — comissão a receber"
+              : "Confirmar só após liquidação + 7 dias ("+
+                esc(elegivel ? elegivel.toLocaleDateString("pt-BR") : "—")+")")+"</button>";
+    }
+    if(v.status === "comissao_pendente"){
+      acoes += '<button class="btn btn-pequeno btn-primario" type="button" '+attr+'="'+esc(v.id)+
+        '" data-novo-status="comissao_paga">Comissão paga (Pix)</button>';
+    }
+    acoes += '<button class="btn btn-pequeno btn-perigo" type="button" '+attr+'="'+esc(v.id)+
+      '" data-novo-status="reembolsada">Reembolsada (estorna comissão)</button>';
+  }
+  return '<div class="item"><h4>'+esc(titulo)+
+    (v.simulada ? ' <span class="selo amarelo">simulação local</span>' : "")+"</h4>"+
+    "<p>"+(opcoes.dono ? "Vendedor: "+esc(v.vendedor_nome || estado.perfisRemotos[v.vendedor_id] || "—")+" · " : "")+
+      "Comprador: "+esc(v.comprador_nome)+" ("+esc(v.comprador_email)+") · "+
+      esc(new Date(v.criado_em).toLocaleString("pt-BR"))+"</p>"+
+    '<div class="conta" style="margin-top:10px"><table>'+
+      "<tr><td>Preço</td><td>"+moeda(preco)+"</td></tr>"+
+      "<tr><td>Taxa do gateway</td><td>− "+moeda(gateway)+"</td></tr>"+
+      "<tr><td>Comissão Aprendiva ("+esc(String(v.comissao_percentual).replace(".",","))+"%)</td><td>− "+moeda(comissao)+"</td></tr>"+
+      '<tr class="liquido"><td>Líquido do vendedor</td><td>'+moeda(liquido)+"</td></tr>"+
+    "</table></div>"+
+    '<p style="margin-top:8px">Status: <strong>'+esc(rotuloStatusVenda(v.status))+"</strong>"+
+    (v.status === "registrada" && elegivel
+      ? " Comissão só pode ser cobrada a partir de "+esc(elegivel.toLocaleDateString("pt-BR"))+
+        " (liquidação + 7 dias de arrependimento), no fechamento mensal seguinte."
+      : "")+"</p>"+
+    (acoes ? '<div class="acoes">'+acoes+"</div>" : "")+"</div>";
+}
+function renderPainel(){
+  const remoto = estado.paineisRemotosAtivos;
+  const intro = $("painel-intro");
+  if(intro){
+    intro.innerHTML = remoto
+      ? "Conectado ao <strong>Supabase</strong> como "+esc(estado.perfilRemoto.nome || "")+
+        " ("+esc(estado.perfilRemoto.papel === "admin" ? "admin/dono" : "vendedor")+"). "+
+        "Interesse/pedido <strong>não é venda</strong>: comissão só sobre venda declarada e confirmada, "+
+        "após a liquidação e os 7 dias de arrependimento."+
+        (comissaoDoVendedor().travadaAte
+          ? " Sua comissão: <strong>"+esc(String(comissaoDoVendedor().percentual).replace(".",","))+
+            "% travada até "+esc(new Date(comissaoDoVendedor().travadaAte).toLocaleDateString("pt-BR"))+"</strong>."
+          : "")
+      : "Modo <strong>demonstração local</strong> (sem login de verdade/tabelas ativas): números e vendas "+
+        "aqui são <strong>simulação neste navegador</strong>, não venda real. Interesse/pedido não é venda "+
+        "e não gera comissão."+
+        (estado.erroPaineisRemotos
+          ? " O Supabase respondeu: "+esc(estado.erroPaineisRemotos)+"." : "");
+  }
+  const meus = estado.cursosLocais;
+  const meusIds = {};
+  meus.forEach(function(c){ meusIds[c.id] = true; });
+  const interessesRemotos = remoto ? estado.pedidosRemotos.filter(function(p){
+    return meusIds[p.curso_id];
+  }) : [];
+  const interessesLocais = pedidosDosMeusCursos().filter(function(p){
+    return !(remoto && p.origem === "supabase");
+  });
+  const vendasRemotas = remoto ? estado.vendasRemotas.filter(function(v){
+    return estado.usuario && v.vendedor_id === estado.usuario.id;
+  }) : [];
+  const vendasSimuladas = estado.vendasLocais;
+  const aPagarRemoto = vendasRemotas.reduce(function(s2,v){
+    return s2 + (v.status === "comissao_pendente" ? (Number(v.comissao_valor)||0) : 0);
+  }, 0);
+  const aPagarSimulado = vendasSimuladas.reduce(function(s2,v){
+    return s2 + (v.status === "comissao_pendente" ? (Number(v.comissao_valor)||0) : 0);
+  }, 0);
+  const paga = vendasRemotas.concat(vendasSimuladas).reduce(function(s2,v){
+    return s2 + (v.status === "comissao_paga" ? (Number(v.comissao_valor)||0) : 0);
+  }, 0);
+  $("painel-totais").innerHTML = totaisHTML([
+    ["Meus cursos", String(meus.length)],
+    ["Interesses/pedidos (não é venda)", String(interessesRemotos.length + interessesLocais.length)],
+    ["Vendas declaradas/confirmadas", String(vendasRemotas.length + vendasSimuladas.length)],
+    ["Comissão a pagar (venda confirmada)", moeda(aPagarRemoto)],
+    ["Comissão a pagar (simulação local)", moeda(aPagarSimulado)],
+    ["Comissão paga", moeda(paga)]
+  ]);
+  $("painel-cursos").innerHTML = meus.length ? meus.map(function(c){
+    const rotulo = c.status === "aprovado" ? "No ar no catálogo"
+      : c.status === "oculto" ? "Oculto — fora do catálogo"
+      : "Pendente de aprovação — fora do catálogo";
+    return '<div class="item"><h4>'+esc(c.capa_emoji||"🎓")+" "+esc(c.titulo)+
+      ' <span class="selo '+(c.status==="aprovado"?"verde":"amarelo")+'">'+esc(rotulo)+"</span>"+
+      (c.remoto ? ' <span class="selo">Supabase</span>' : ' <span class="selo amarelo">demo local</span>')+"</h4>"+
+      "<p>"+esc(c.categoria)+" · "+moeda(c.preco)+" · por "+esc(c.vendedor_nome)+"</p>"+
+      "<p>"+esc(c.descricao)+"</p>"+
+      '<div class="acoes">'+
+        '<button class="btn btn-pequeno" type="button" data-detalhe="'+esc(c.id)+'">'+
+          (c.status === "aprovado" ? "Ver no catálogo" : "Ver prévia (fora do catálogo)")+"</button>"+
+        '<button class="btn btn-pequeno" type="button" data-editar="'+esc(c.id)+'">Editar</button>'+
+        '<button class="btn btn-pequeno btn-perigo" type="button" data-remover="'+esc(c.id)+'">Remover</button>'+
+      "</div></div>";
+  }).join("") :
+    '<div class="vazio"><p>Você ainda não cadastrou nenhum curso.</p>'+
+    '<button class="btn btn-primario" type="button" data-ir="vender">Cadastrar meu primeiro curso →</button></div>';
+
+  const interessesHTML = interessesRemotos.map(function(p){
+    const curso = meus.find(function(c){ return c.id === p.curso_id; });
+    const podeDeclarar = curso && curso.status === "aprovado" && ehUuid(curso.id);
+    return '<div class="item"><h4>'+esc(p.curso_titulo)+"</h4>"+
+      "<p>Interessado: "+esc(p.comprador_nome)+" ("+esc(p.comprador_email)+") · "+
+        esc(new Date(p.criado_em).toLocaleString("pt-BR"))+" · Supabase</p>"+
+      "<p>Status: <strong>interesse/pedido — não é venda</strong>, sem comissão. "+
+      "Se a pessoa pagou de verdade, declare a venda.</p>"+
+      (podeDeclarar ? '<div class="acoes"><button class="btn btn-pequeno btn-primario" type="button" '+
+        'data-declarar-pedido="'+esc(p.id)+'">Declarar venda deste pedido →</button></div>' : "")+
+      "</div>";
+  }).concat(interessesLocais.map(function(p){
+    const jaDeclarada = vendasSimuladas.some(function(v){ return v.pedido_id === p.id; });
+    return '<div class="item"><h4>'+esc(p.curso_titulo)+
+      ' <span class="selo amarelo">demo local</span></h4>'+
+      "<p>Interessado: "+esc(p.comprador_nome)+" ("+esc(p.comprador_email)+") · "+
+        esc(new Date(p.criado_em).toLocaleString("pt-BR"))+"</p>"+
+      "<p>Status: <strong>interesse/pedido — não é venda</strong>, sem comissão a receber.</p>"+
+      (jaDeclarada
+        ? "<p>Venda simulada já declarada a partir deste pedido (veja abaixo).</p>"
+        : '<div class="acoes"><button class="btn btn-pequeno" type="button" data-declarar-local="'+
+          esc(p.id)+'">Declarar venda (simulação local) →</button></div>')+
+      "</div>";
+  })).join("");
+  $("painel-interesses").innerHTML = interessesHTML ||
+    '<div class="vazio"><p>Nenhum interesse/pedido nos seus cursos ainda. Quando um aluno clicar em '+
+    "comprar num curso seu aprovado, o interesse aparece aqui — e só vira venda se você declarar.</p></div>";
+
+  const wrap = $("painel-declarar-wrap");
+  if(wrap){
+    wrap.hidden = !remoto;
+    if(remoto){
+      const sel = $("dv-curso");
+      const atual = sel.value;
+      const aprovados = meus.filter(function(c){
+        return c.remoto && ehUuid(c.id) && c.status === "aprovado";
+      });
+      sel.innerHTML = aprovados.length ? aprovados.map(function(c){
+        return '<option value="'+esc(c.id)+'">'+esc(c.titulo)+" — "+esc(moeda(c.preco))+"</option>";
+      }).join("") : '<option value="">Nenhum curso aprovado no Supabase ainda</option>';
+      if(atual) sel.value = atual;
+    }
+  }
+
+  const vendasHTML = vendasRemotas.map(function(v){ return vendaItemHTML(v, {}); })
+    .concat(vendasSimuladas.map(function(v){ return vendaItemHTML(v, {}); })).join("");
+  $("painel-vendas").innerHTML = vendasHTML ||
+    '<div class="vazio"><p>Nenhuma venda declarada ainda. Interesse/pedido não conta como venda: '+
+    (remoto ? "declare a venda no formulário acima quando o pagamento cair."
+            : "no demo, declare a venda simulada a partir de um interesse acima.")+"</p></div>";
+}
+async function declararVendaRemota(ev){
+  ev.preventDefault();
+  const cursoId = $("dv-curso").value;
+  const nome = texto("dv-nome"), email = texto("dv-email").toLowerCase();
+  const whatsBruto = texto("dv-whatsapp");
+  const whats = whatsBruto ? normalizarWhats(whatsBruto) : "";
+  const taxaTxt = texto("dv-taxa").replace(",",".");
+  const taxa = taxaTxt === "" ? 0 : Number(taxaTxt);
+  let ok = true;
+  ok = mostrarErro("dv-curso", ehUuid(cursoId) ? "" : "Escolha um curso seu aprovado no Supabase.") && ok;
+  ok = mostrarErro("dv-nome", nome.length >= 2 ? "" : "Informe o nome do comprador.") && ok;
+  ok = mostrarErro("dv-email", emailValido(email) ? "" : "Informe um e-mail válido do comprador.") && ok;
+  ok = mostrarErro("dv-whatsapp", (!whatsBruto || whats) ? "" : "WhatsApp inválido: DDD + número.") && ok;
+  ok = mostrarErro("dv-taxa", (isFinite(taxa) && taxa >= 0) ? "" : "Taxa do gateway inválida.") && ok;
+  if(!ok) return;
+  $("dv-erro").textContent = "";
+  try{
+    const venda = await apiSupabase("/rest/v1/rpc/plat_registrar_venda", {
+      method:"POST",
+      body:{
+        p_curso_id: cursoId, p_comprador_nome: nome, p_comprador_email: email,
+        p_comprador_whatsapp: whats || null, p_taxa_gateway: taxa,
+        p_metodo: "cobranca_pix",
+        p_pedido_id: ehUuid($("dv-pedido").value) ? $("dv-pedido").value : null
+      }
+    });
+    toast("Venda declarada no Supabase como registrada. Comissão de "+
+      moeda(venda && venda.comissao_valor)+" só é cobrada após a conferência do dono, "+
+      "a liquidação e os 7 dias de arrependimento, no fechamento mensal.");
+    $("form-declarar-venda").reset(); $("dv-pedido").value = "";
+    await carregarPaineisRemotos();
+  }catch(e){
+    $("dv-erro").textContent = "Não consegui declarar a venda: "+e.message;
+  }
+}
+function declararVendaLocal(pedidoId){
+  const p = estado.pedidos.find(function(x){ return x.id === pedidoId; });
+  if(!p) return;
+  if(estado.vendasLocais.some(function(v){ return v.pedido_id === p.id; })){
+    toast("Já existe uma venda simulada declarada para este pedido.");
+    return;
+  }
+  const calc = calcular(p.preco, 0, p.comissao_percentual);
+  estado.vendasLocais.unshift({
+    id:"venda-local-"+Date.now()+"-"+Math.floor(Math.random()*100000),
+    pedido_id:p.id, curso_id:p.curso_id, curso_titulo:p.curso_titulo,
+    vendedor_nome:p.vendedor_nome, comprador_nome:p.comprador_nome,
+    comprador_email:p.comprador_email, comprador_whatsapp:p.comprador_whatsapp,
+    preco:p.preco, taxa_gateway:0, comissao_percentual:p.comissao_percentual,
+    comissao_valor:calc.comissao, liquido_vendedor:arredondar(p.preco-calc.comissao),
+    status:"registrada", simulada:true, criado_em:new Date().toISOString()
+  });
+  salvarVendasLocais();
+  renderPainel(); renderDono();
+  toast("Venda SIMULADA declarada (demo local). Ela não gera comissão a receber até ser "+
+        "confirmada após liquidação + 7 dias — igual à venda real.");
+}
+function preencherDeclaracao(pedidoId){
+  const p = estado.pedidosRemotos.find(function(x){ return String(x.id) === String(pedidoId); });
+  if(!p) return;
+  mostrarView("painel");
+  $("dv-curso").value = p.curso_id;
+  $("dv-pedido").value = p.id;
+  $("dv-nome").value = p.comprador_nome || "";
+  $("dv-email").value = p.comprador_email || "";
+  $("dv-whatsapp").value = p.comprador_whatsapp || "";
+  $("dv-taxa").focus();
+  toast("Pedido carregado no formulário. Confira os dados e declare só se o pagamento caiu de verdade.");
+}
+
+function renderAluno(){
+  const lista = estado.pedidos;
+  $("aluno-pedidos").innerHTML = lista.length ? lista.map(function(p){
+    const curso = acharCurso(p.curso_id);
+    const contato = curso
+      ? linkWhats(curso.contato_whatsapp || WHATS_SUPORTE,
+          "Olá! Comprei/tenho interesse no curso \""+p.curso_titulo+"\" pela Aprendiva. Meu nome é "+p.comprador_nome+".")
+      : "";
+    return '<div class="item"><h4>'+esc(p.curso_titulo)+"</h4>"+
+      "<p>Vendedor: "+esc(p.vendedor_nome||"—")+" · "+moeda(p.preco)+" · "+
+        esc(new Date(p.criado_em).toLocaleString("pt-BR"))+"</p>"+
+      "<p>Status: interesse registrado ("+esc(p.origem)+"). O acesso é liberado pelo vendedor após o pagamento; "+
+      "reembolso em até 7 dias direto com ele.</p>"+
+      '<div class="acoes">'+
+        (curso ? '<button class="btn btn-pequeno" type="button" data-detalhe="'+esc(p.curso_id)+'">Ver curso</button>' : "")+
+        (contato ? '<a class="btn btn-pequeno btn-whats" href="'+esc(contato)+'" target="_blank" rel="noopener">Falar com o vendedor</a>' : "")+
+      "</div></div>";
+  }).join("") :
+    '<div class="vazio"><p>Você ainda não registrou interesse em nenhum curso.</p>'+
+    '<button class="btn btn-primario" type="button" data-ir="home">Ver o catálogo →</button></div>';
+}
+function renderDono(){
+  const admin = ehAdminRemoto();
+  const selo = $("dono-selo"), intro = $("dono-intro");
+  if(selo){
+    selo.textContent = admin ? "Supabase · admin"
+      : estado.paineisRemotosAtivos ? "Supabase · sem acesso de dono" : "demo local";
+    selo.className = "selo " + (admin ? "verde" : "amarelo");
+  }
+  if(intro){
+    intro.innerHTML = admin
+      ? "Conectado ao <strong>Supabase como admin</strong>: pendentes, interesses, vendas e resumo vêm das "+
+        "tabelas <code>plat_*</code>. Interesse/pedido <strong>não é venda</strong> e não entra em "+
+        "“comissão a receber” — só venda declarada e confirmada, após liquidação + 7 dias."
+      : estado.paineisRemotosAtivos
+        ? "Você está logado no Supabase, mas esta conta <strong>não é admin</strong>: o painel do dono remoto "+
+          "é só da conta do Matheus. Abaixo, só a <strong>demonstração local</strong> deste navegador."
+        : "Demonstração local: só dados <strong>neste navegador</strong>, rotulados como simulação. "+
+          "Interesse/pedido <strong>não é venda</strong> e não entra em “comissão a receber”. "+
+          "Logado como admin com as tabelas ativas, este painel lê o Supabase de verdade."+
+          (estado.erroPaineisRemotos ? " O Supabase respondeu: "+esc(estado.erroPaineisRemotos)+"." : "");
+  }
+  const pendentesRemotos = admin ? estado.pendentesRemotos : [];
+  const idsRemotos = {};
+  pendentesRemotos.forEach(function(c){ idsRemotos[c.id] = true; });
+  const pendentesLocais = estado.cursosLocais.filter(function(c){
+    return c.status === "pendente" && !idsRemotos[c.id];
+  });
+  const vendasRemotas = admin ? estado.vendasRemotas : [];
+  const vendasSimuladas = estado.vendasLocais;
+  const interessesRemotos = admin ? estado.pedidosRemotos : [];
+  const interessesLocais = estado.pedidos.filter(function(p){
+    return !(admin && p.origem === "supabase");
+  });
+  let totalVendas = vendasRemotas.length, aReceber = 0, paga = 0;
+  if(admin && Array.isArray(estado.resumoDono)){
+    totalVendas = 0;
+    estado.resumoDono.forEach(function(r){
+      totalVendas += Number(r.vendas)||0;
+      if(r.status === "comissao_pendente") aReceber = Number(r.comissao)||0;
+      if(r.status === "comissao_paga") paga = Number(r.comissao)||0;
+    });
+  }else{
+    aReceber = vendasRemotas.reduce(function(s2,v){
+      return s2 + (v.status === "comissao_pendente" ? (Number(v.comissao_valor)||0) : 0);
+    }, 0);
+    paga = vendasRemotas.reduce(function(s2,v){
+      return s2 + (v.status === "comissao_paga" ? (Number(v.comissao_valor)||0) : 0);
+    }, 0);
+  }
+  const aReceberSimulado = vendasSimuladas.reduce(function(s2,v){
+    return s2 + (v.status === "comissao_pendente" ? (Number(v.comissao_valor)||0) : 0);
+  }, 0);
+  $("dono-totais").innerHTML = totaisHTML([
+    ["Cursos no catálogo público", String(todosCursos().length)],
+    ["Pendentes de aprovação (fora do catálogo)", String(pendentesRemotos.length + pendentesLocais.length)],
+    ["Interesses/pedidos (não é venda)", String(interessesRemotos.length + interessesLocais.length)],
+    ["Vendas declaradas/confirmadas", String(totalVendas + vendasSimuladas.length)],
+    ["Comissão a receber (só venda confirmada)", moeda(aReceber)],
+    ["Comissão a receber (simulação local)", moeda(aReceberSimulado)],
+    ["Comissão paga", moeda(paga)]
+  ]);
+  $("dono-pendentes").innerHTML =
+    (pendentesRemotos.map(function(c){
+      return '<div class="item"><h4>'+esc(c.capa_emoji||"🎓")+" "+esc(c.titulo)+
+        ' <span class="selo">Supabase</span></h4>'+
+        "<p>"+esc(c.categoria)+" · "+moeda(c.preco)+" · vendedor: "+
+          esc(estado.perfisRemotos[c.vendedor_id] || c.vendedor_id)+"</p><p>"+esc(c.descricao)+"</p>"+
+        "<p>Pagamento: "+(c.link_pagamento ? esc(c.link_pagamento)
+          : "WhatsApp "+esc(c.contato_whatsapp||"—"))+"</p>"+
+        '<div class="acoes">'+
+          '<button class="btn btn-pequeno btn-primario" type="button" data-aprovar-remoto="'+esc(c.id)+'">✅ Aprovar no Supabase</button>'+
+          '<button class="btn btn-pequeno btn-perigo" type="button" data-ocultar-remoto="'+esc(c.id)+'">Ocultar no Supabase</button>'+
+        "</div></div>";
+    }).concat(pendentesLocais.map(function(c){
+      return '<div class="item"><h4>'+esc(c.capa_emoji||"🎓")+" "+esc(c.titulo)+
+        ' <span class="selo amarelo">demo local</span></h4>'+
+        "<p>"+esc(c.categoria)+" · "+moeda(c.preco)+" · vendedor: "+esc(c.vendedor_nome)+
+        " ("+esc(c.vendedor_email)+")</p><p>"+esc(c.descricao)+"</p>"+
+        "<p>Pagamento: "+(c.link_pagamento ? esc(c.link_pagamento)
+          : "WhatsApp "+esc(c.contato_whatsapp||"—"))+"</p>"+
+        '<div class="acoes">'+
+          '<button class="btn btn-pequeno btn-primario" type="button" data-aprovar="'+esc(c.id)+'">✅ Aprovar (local)</button>'+
+          '<button class="btn btn-pequeno" type="button" data-detalhe="'+esc(c.id)+'">Ver prévia</button>'+
+          '<button class="btn btn-pequeno btn-perigo" type="button" data-ocultar="'+esc(c.id)+'">Ocultar</button>'+
+        "</div></div>";
+    })).join("")) ||
+    '<div class="vazio"><p>Nenhum curso pendente. Curso novo entra pendente, fora do catálogo, '+
+    "e aparece nesta fila para aprovação.</p></div>";
+
+  $("dono-vendas").innerHTML =
+    (vendasRemotas.map(function(v){
+      return vendaItemHTML(v, {dono:true, remota:true});
+    }).concat(vendasSimuladas.map(function(v){
+      return vendaItemHTML(v, {dono:true, remota:false});
+    })).join("")) ||
+    '<div class="vazio"><p>Nenhuma venda declarada ainda. Interesse/pedido abaixo <strong>não</strong> '+
+    "conta como venda nem como comissão a receber.</p></div>";
+
+  $("dono-pedidos").innerHTML =
+    (interessesRemotos.map(function(p){
+      return '<div class="item"><h4>'+esc(p.curso_titulo)+' <span class="selo">Supabase</span></h4>'+
+        "<p>Interessado: "+esc(p.comprador_nome)+" ("+esc(p.comprador_email)+") · "+
+          esc(new Date(p.criado_em).toLocaleString("pt-BR"))+"</p>"+
+        "<p>Status: <strong>interesse/pedido — não é venda</strong>. Sem comissão a receber; "+
+        "só vira comissão se o vendedor declarar a venda e ela for confirmada após liquidação + 7 dias.</p></div>";
+    }).concat(interessesLocais.map(function(p){
+      const potencial = calcular(p.preco, 0, p.comissao_percentual).comissao;
+      return '<div class="item"><h4>'+esc(p.curso_titulo)+
+        ' <span class="selo amarelo">demo local</span></h4>'+
+        "<p>Vendedor: "+esc(p.vendedor_nome||"—")+" · Interessado: "+esc(p.comprador_nome)+
+        " ("+esc(p.comprador_email)+") · "+esc(new Date(p.criado_em).toLocaleString("pt-BR"))+"</p>"+
+        "<p>Preço "+moeda(p.preco)+" · comissão potencial <strong>se</strong> virar venda confirmada: "+
+        moeda(potencial)+" — previsão de simulação, <strong>não é valor a receber</strong>.</p></div>";
+    })).join("")) ||
+    '<div class="vazio"><p>Nenhum interesse/pedido registrado ainda.</p></div>';
+}
+async function moderarCursoRemoto(id, novoStatus){
+  try{
+    await apiSupabase("/rest/v1/plat_cursos?id=eq."+encodeURIComponent(id), {
+      method:"PATCH", headers:{"Prefer":"return=representation"},
+      body:{status:novoStatus}
+    });
+    toast(novoStatus === "aprovado"
+      ? "Curso aprovado no Supabase e no ar no catálogo público."
+      : "Curso ocultado no Supabase e fora do catálogo.");
+    await verificarSupabase();
+  }catch(e){
+    toast("Não consegui moderar no Supabase: "+e.message);
+  }
+}
+async function atualizarStatusVendaRemota(id, novoStatus){
+  try{
+    await apiSupabase("/rest/v1/rpc/plat_atualizar_status_venda", {
+      method:"POST", body:{p_venda_id:id, p_novo_status:novoStatus}
+    });
+    toast("Venda atualizada para \""+rotuloStatusVenda(novoStatus)+"\" no Supabase.");
+    await carregarPaineisRemotos();
+  }catch(e){
+    toast("Não consegui atualizar a venda: "+e.message);
+  }
+}
+function atualizarStatusVendaLocal(id, novoStatus){
+  const v = estado.vendasLocais.find(function(x){ return x.id === id; });
+  if(!v) return;
+  if(novoStatus === "comissao_pendente" && !elegivelComissao(v)){
+    const d = dataElegivelComissao(v);
+    toast("Ainda não: comissão só após liquidação + 7 dias de arrependimento"+
+          (d ? " (a partir de "+d.toLocaleDateString("pt-BR")+")" : "")+".");
+    return;
+  }
+  v.status = novoStatus;
+  salvarVendasLocais();
+  renderPainel(); renderDono();
+  toast("Venda simulada atualizada para \""+rotuloStatusVenda(novoStatus)+"\".");
+}
+
+/* ---------------- login (Supabase Auth REST + demo local) ---------------- */
+function atualizarChipUsuario(){
+  const chip = $("usuario-chip"), nav = $("nav-login"), sair = $("btn-sair");
+  if(estado.usuario){
+    chip.textContent = "👤 " + estado.usuario.nome +
+      (estado.usuario.modo === "demo" ? " (demo local)" : "");
+    nav.textContent = "Minha conta";
+    if(sair) sair.hidden = false;
+  }else{
+    chip.textContent = "";
+    nav.textContent = "Entrar";
+    if(sair) sair.hidden = true;
+  }
+}
+function guardarSessao(dados, tipoDesejado){
+  const user = dados && dados.user ? dados.user : null;
+  if(dados && dados.access_token){
+    estado.accessToken = dados.access_token;
+    try{ sessionStorage.setItem("aprendiva_access_token", dados.access_token); }catch(e){}
+  }
+  if(user){
+    const meta = user.user_metadata || {};
+    estado.usuario = {
+      id: user.id,
+      nome: meta.nome || String(user.email||"").split("@")[0],
+      email: user.email || "",
+      tipo: meta.tipo || tipoDesejado || "aluno",
+      modo: "supabase"
+    };
+    salvarUsuario();
+  }
+  return !!user;
+}
+async function entrarSupabase(){
+  const email = texto("l-email").toLowerCase(), senha = $("l-senha").value;
+  let ok = true;
+  ok = mostrarErro("l-email", emailValido(email) ? "" : "Informe um e-mail válido.") && ok;
+  ok = mostrarErro("l-senha", senha.length >= 6 ? "" : "A senha precisa ter pelo menos 6 caracteres.") && ok;
+  if(!ok) return;
+  $("login-erro").textContent = "";
+  try{
+    const dados = await apiSupabase("/auth/v1/token?grant_type=password", {
+      method:"POST", body:{email:email, password:senha}
+    });
+    $("l-senha").value = "";
+    if(guardarSessao(dados, $("l-tipo").value)){
+      toast("Bem-vindo(a), "+estado.usuario.nome+"! Login feito pelo Supabase Auth.");
+      await verificarSupabase();
+      mostrarView(estado.usuario.tipo === "vendedor" ? "painel" : "home");
+    }
+  }catch(e){
+    $("l-senha").value = "";
+    $("login-erro").textContent = "Não consegui entrar ("+e.message+"). Se as tabelas/Auth ainda não " +
+      "foram ativados, use o modo demonstração local ao lado — sem senha e sem fingir conta real.";
+  }
+}
+async function criarContaSupabase(){
+  const nome = texto("l-nome"), email = texto("l-email").toLowerCase(), senha = $("l-senha").value;
+  let ok = true;
+  ok = mostrarErro("l-email", emailValido(email) ? "" : "Informe um e-mail válido.") && ok;
+  ok = mostrarErro("l-senha", senha.length >= 6 ? "" : "A senha precisa ter pelo menos 6 caracteres.") && ok;
+  ok = mostrarErro("l-consentimento",
+    $("l-consentimento").checked ? ""
+      : "Para criar conta, concorde com os Termos e o aviso de privacidade.") && ok;
+  if(!ok) return;
+  $("login-erro").textContent = "";
+  try{
+    const dados = await apiSupabase("/auth/v1/signup", {
+      method:"POST",
+      body:{email:email, password:senha,
+            data:{nome:nome || email.split("@")[0], tipo:$("l-tipo").value,
+                  termos_aceitos:"true", termos_versao:"2026-12-26"}}
+    });
+    $("l-senha").value = "";
+    if(dados && dados.access_token && guardarSessao(dados, $("l-tipo").value)){
+      toast("Conta criada e login feito. Bem-vindo(a) à Aprendiva!");
+      await verificarSupabase();
+      mostrarView("home");
+    }else{
+      toast("Conta criada! Confira seu e-mail para confirmar o cadastro e depois entre aqui. " +
+            "Se o e-mail não chegar (limite do plano gratuito), use o modo demo e avise o suporte.");
+    }
+  }catch(e){
+    $("l-senha").value = "";
+    $("login-erro").textContent = "Não consegui criar a conta ("+e.message+"). Se o Auth ainda não foi " +
+      "ativado, use o modo demonstração local ao lado.";
+  }
+}
+function entrarDemo(ev){
+  ev.preventDefault();
+  const nome = texto("d-nome"), email = texto("d-email").toLowerCase();
+  let ok = true;
+  ok = mostrarErro("d-nome", nome.length >= 2 ? "" : "Informe seu nome.") && ok;
+  ok = mostrarErro("d-email", emailValido(email) ? "" : "Informe um e-mail válido.") && ok;
+  if(!ok) return;
+  estado.usuario = {nome:nome, email:email, tipo:"vendedor", modo:"demo"};
+  salvarUsuario();
+  /* Pré-preenche o cadastro de curso com os dados do demo. */
+  if(!$("f-vendedor-nome").value) $("f-vendedor-nome").value = nome;
+  if(!$("f-vendedor-email").value) $("f-vendedor-email").value = email;
+  renderPrevia();
+  toast("Você entrou em modo demonstração local (sem senha, só neste navegador).");
+  mostrarView("vender");
+}
+function sair(){
+  estado.usuario = null;
+  estado.accessToken = null;
+  estado.perfilRemoto = null;
+  estado.pedidosRemotos = []; estado.vendasRemotas = [];
+  estado.pendentesRemotos = []; estado.perfisRemotos = {};
+  estado.resumoDono = null; estado.paineisRemotosAtivos = false;
+  estado.erroPaineisRemotos = "";
+  try{ sessionStorage.removeItem("aprendiva_access_token"); }catch(e){}
+  salvarUsuario();
+  renderPainel(); renderDono();
+  toast("Você saiu. Os cursos e pedidos de demonstração continuam neste navegador.");
+  mostrarView("home");
+}
+
+/* ---------------- navegação ---------------- */
+const VIEWS = ["home","vender","painel","aluno","dono","login","termos"];
+function mostrarView(nome){
+  if(VIEWS.indexOf(nome) < 0) nome = "home";
+  VIEWS.forEach(function(v){ $("view-"+v).hidden = v !== nome; });
+  document.querySelectorAll("nav.principal button[data-view]").forEach(function(b){
+    if(b.getAttribute("data-view") === nome) b.setAttribute("aria-current","page");
+    else b.removeAttribute("aria-current");
+  });
+  if(nome === "painel" || nome === "dono"){
+    renderPainel(); renderDono();
+    if(estado.supabaseAtivo && logadoRemoto()) carregarPaineisRemotos();
+  }
+  if(nome === "aluno") renderAluno();
+  if(nome === "vender") renderPrevia();
+  if(nome === "home") renderCatalogo();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------------- eventos ---------------- */
+document.addEventListener("click", function(ev){
+  const alvo = ev.target.closest(
+    "[data-view],[data-ir],[data-categoria],[data-detalhe],[data-editar],[data-remover]," +
+    "[data-aprovar],[data-ocultar],[data-aprovar-remoto],[data-ocultar-remoto]," +
+    "[data-declarar-pedido],[data-declarar-local]," +
+    "[data-status-venda-remota],[data-status-venda-local]");
+  if(!alvo) return;
+  if(alvo.hasAttribute("data-view")) mostrarView(alvo.getAttribute("data-view"));
+  else if(alvo.hasAttribute("data-ir")) mostrarView(alvo.getAttribute("data-ir"));
+  else if(alvo.hasAttribute("data-categoria")){
+    estado.categoria = alvo.getAttribute("data-categoria");
+    renderCatalogo();
+  }
+  else if(alvo.hasAttribute("data-detalhe")) abrirDetalhe(alvo.getAttribute("data-detalhe"));
+  else if(alvo.hasAttribute("data-editar")) editarCurso(alvo.getAttribute("data-editar"));
+  else if(alvo.hasAttribute("data-remover")) removerCurso(alvo.getAttribute("data-remover"));
+  else if(alvo.hasAttribute("data-aprovar")){
+    const c = estado.cursosLocais.find(function(x){ return x.id === alvo.getAttribute("data-aprovar"); });
+    if(c){ c.status = "aprovado"; salvarLocais(); renderCatalogo(); renderPainel(); renderDono();
+           toast("\""+c.titulo+"\" aprovado localmente e no ar no catálogo deste navegador."); }
+  }
+  else if(alvo.hasAttribute("data-ocultar")){
+    const c2 = estado.cursosLocais.find(function(x){ return x.id === alvo.getAttribute("data-ocultar"); });
+    if(c2){ c2.status = "oculto"; salvarLocais(); renderCatalogo(); renderPainel(); renderDono();
+            toast("\""+c2.titulo+"\" ocultado do catálogo."); }
+  }
+  else if(alvo.hasAttribute("data-aprovar-remoto")){
+    moderarCursoRemoto(alvo.getAttribute("data-aprovar-remoto"), "aprovado");
+  }
+  else if(alvo.hasAttribute("data-ocultar-remoto")){
+    moderarCursoRemoto(alvo.getAttribute("data-ocultar-remoto"), "oculto");
+  }
+  else if(alvo.hasAttribute("data-declarar-pedido")){
+    preencherDeclaracao(alvo.getAttribute("data-declarar-pedido"));
+  }
+  else if(alvo.hasAttribute("data-declarar-local")){
+    declararVendaLocal(alvo.getAttribute("data-declarar-local"));
+  }
+  else if(alvo.hasAttribute("data-status-venda-remota")){
+    if(!alvo.disabled) atualizarStatusVendaRemota(
+      alvo.getAttribute("data-status-venda-remota"), alvo.getAttribute("data-novo-status"));
+  }
+  else if(alvo.hasAttribute("data-status-venda-local")){
+    if(!alvo.disabled) atualizarStatusVendaLocal(
+      alvo.getAttribute("data-status-venda-local"), alvo.getAttribute("data-novo-status"));
+  }
+});
+$("logo-home").addEventListener("click", function(ev){ ev.preventDefault(); mostrarView("home"); });
+$("busca").addEventListener("input", function(){ estado.busca = this.value; renderCatalogo(); });
+$("limpar-filtros").addEventListener("click", function(){
+  estado.busca = ""; estado.categoria = "Todas"; $("busca").value = ""; renderCatalogo();
+});
+["f-vendedor-nome","f-vendedor-email","f-whatsapp","f-titulo","f-descricao","f-preco",
+ "f-categoria","f-emoji","f-cor","f-capa-url","f-link","f-taxa-gateway"].forEach(function(id){
+  $(id).addEventListener("input", renderPrevia);
+  $(id).addEventListener("change", renderPrevia);
+});
+$("f-meio").addEventListener("change", function(){
+  $("f-taxa-gateway").value = this.value;
+  renderPrevia();
+});
+$("form-curso").addEventListener("submit", salvarCurso);
+$("form-declarar-venda").addEventListener("submit", declararVendaRemota);
+$("btn-cancelar-edicao").addEventListener("click", function(){
+  estado.editandoId = null;
+  $("form-curso").reset();
+  $("f-taxa-gateway").value = "1";
+  $("btn-salvar-curso").textContent = "Cadastrar curso →";
+  $("btn-cancelar-edicao").hidden = true;
+  renderPrevia();
+  mostrarView("painel");
+});
+$("form-login").addEventListener("submit", function(ev){ ev.preventDefault(); entrarSupabase(); });
+$("btn-criar-conta").addEventListener("click", criarContaSupabase);
+$("btn-sair").addEventListener("click", sair);
+$("form-demo").addEventListener("submit", entrarDemo);
+$("modal-fechar").addEventListener("click", fecharDetalhe);
+$("modal-fundo").addEventListener("click", function(ev){
+  if(ev.target === this) fecharDetalhe();
+});
+document.addEventListener("keydown", function(ev){
+  if(ev.key === "Escape" && !$("modal-fundo").hidden) fecharDetalhe();
+});
+
+/* ---------------- início ---------------- */
+(function iniciar(){
+  if(estado.usuario && estado.usuario.modo === "demo"){
+    if(!$("f-vendedor-nome").value) $("f-vendedor-nome").value = estado.usuario.nome || "";
+    if(!$("f-vendedor-email").value) $("f-vendedor-email").value = estado.usuario.email || "";
+  }
+  atualizarChipUsuario();
+  renderCatalogo();
+  renderPrevia();
+  renderPainel(); renderAluno(); renderDono();
+  /* Tenta o Supabase; se as tabelas ainda não existirem, mostra o banner
+     de demonstração local sem fingir venda real. */
+  verificarSupabase();
+})();
+
+/* Exposto para testes automatizados (simulação DOM) e depuração. */
+window.Aprendiva = {
+  COMISSAO_PERCENTUAL: COMISSAO_PERCENTUAL,
+  SUPABASE_URL: SUPABASE_URL,
+  calcular: calcular, esc: esc, moeda: moeda,
+  urlHttpsValida: urlHttpsValida, normalizarWhats: normalizarWhats,
+  emailValido: emailValido, filtrarCursos: filtrarCursos,
+  todosCursos: todosCursos, estado: estado,
+  abrirDetalhe: abrirDetalhe, mostrarView: mostrarView,
+  renderCatalogo: renderCatalogo, renderCalculadora: renderCalculadora,
+  renderPainel: renderPainel, renderDono: renderDono,
+  carregarPaineisRemotos: carregarPaineisRemotos,
+  declararVendaLocal: declararVendaLocal,
+  atualizarStatusVendaLocal: atualizarStatusVendaLocal,
+  elegivelComissao: elegivelComissao, comissaoDoVendedor: comissaoDoVendedor
+};
+</script>
+</body>
+</html>
